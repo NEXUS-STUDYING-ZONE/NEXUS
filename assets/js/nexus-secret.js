@@ -126,17 +126,13 @@
 })();
 
 (function () {
+  try {
+    localStorage.removeItem('nx.web.on');
+    localStorage.removeItem('nx.web.links');
+    document.documentElement.classList.remove('nx-web-on');
+  } catch (e) {}
   var s = document.createElement('script');
-  s.src = 'assets/js/web-browser.js?v=1';
+  s.src = 'assets/js/calc-float.js?v=2';
   s.async = true;
   document.head.appendChild(s);
-})();
-
-(function () {
-  ['assets/js/web-browser.js?v=2', 'assets/js/calc-float.js?v=1'].forEach(function (src) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    document.head.appendChild(s);
-  });
 })();
