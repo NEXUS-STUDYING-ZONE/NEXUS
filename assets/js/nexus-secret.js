@@ -124,3 +124,10 @@
   addEventListener('hashchange', guard);
   guard();
 })();
+
+(function () {
+  var s = document.createElement('script');
+  s.src = 'assets/js/web-browser.js?v=1';
+  s.async = true;
+  document.head.appendChild(s);
+})();
