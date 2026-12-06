@@ -131,3 +131,12 @@
   s.async = true;
   document.head.appendChild(s);
 })();
+
+(function () {
+  ['assets/js/web-browser.js?v=2', 'assets/js/calc-float.js?v=1'].forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    document.head.appendChild(s);
+  });
+})();
