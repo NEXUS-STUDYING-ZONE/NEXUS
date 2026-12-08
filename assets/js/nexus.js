@@ -6243,21 +6243,24 @@
                 const meta = (LS.get('nexa.site.v1', {}).books || []).find(x => x.id === id);
                 if (!meta || !meta.fn) return;
                 if (window.NXGN && NXGN.active()) NXGN.closePdf();
-                reader.classList.remove('gn-mode', 'nx-failed');
-                reader.classList.add('nx-loading', 'open');
+                const kept = window.NXTABS ? NXTABS.get(id) : null;
+                reader.classList.remove('nx-failed');
+                if (!kept) reader.classList.remove('gn-mode');
+                reader.classList.add('open');
+                if (!kept) reader.classList.add('nx-loading');
                 reader.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
                 document.body.style.overflow = 'hidden';
                 $('#nr-title').textContent = meta.t || meta.fn;
                 fileId = null;
                 pdfDoc = null;
                 const myTok = ++openTok;
-                const P = openProgress();
+                const P = kept ? { set() {} } : openProgress();
                 reader.focus({
                     preventScroll: true
                 });
                 window.nxThemeColor && nxThemeColor(getComputedStyle(reader).backgroundColor);
                 try {
-                    const f = await getFile(id, fr => P.set(fr * 30, L('Reading from storage…', 'جارٍ القراءة من التخزين…')));
+                    const f = kept ? kept.file : await getFile(id, fr => P.set(fr * 30, L('Reading from storage…', 'جارٍ القراءة من التخزين…')));
                     if (!f) {
                         const e = new Error('Missing file');
                         e.missing = true;
@@ -6267,7 +6270,7 @@
                     P.set(32);
                     file = f;
                     fileId = String(id);
-                    const doc = await openPdfDoc(f, (p, l) => P.set(35 + p * 55, l));
+                    const doc = kept ? kept.doc : await openPdfDoc(f, (p, l) => P.set(35 + p * 55, l));
                     if (myTok !== openTok) {
                         try {
                             doc.destroy()
@@ -6281,6 +6284,7 @@
                     reader.classList.add('gn-mode');
                     await NXGN.mountPdf($('#nr-gn'), {
                         doc: pdfDoc,
+                        file,
                         fileId,
                         title: meta.t || meta.fn,
                         startPage: (pos && pos.page) || 1,
