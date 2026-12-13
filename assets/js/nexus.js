@@ -3882,6 +3882,18 @@
                     'Fireplace': 'مدفأة',
                     'My music': 'موسيقاي',
                     'Add songs': 'إضافة أغاني',
+                    'YouTube': 'يوتيوب',
+                    'Search YouTube': 'ابحث في يوتيوب',
+                    'Or paste a YouTube link': 'أو الصق رابط يوتيوب',
+                    'Play link': 'شغّل الرابط',
+                    'Searching…': 'جاري البحث…',
+                    'Type a few words to search.': 'اكتب كلمة أو كلمتين للبحث.',
+                    'No results. Try other words.': 'ما فيش نتايج. جرّب كلمات تانية.',
+                    'Could not find a video or playlist in that link.': 'مش لاقي فيديو أو قائمة تشغيل في الرابط ده.',
+                    'Search is not ready yet. The site owner needs to set it up. You can paste a YouTube link instead.': 'البحث لسه مش جاهز، لازم يتضبط الأول. تقدر تلصق رابط يوتيوب بدلها.',
+                    'Search is not available right now. Try again later or paste a link.': 'البحث مش شغال دلوقتي. جرّب بعدين أو الصق رابط.',
+                    'This video cannot be played here. Try another one.': 'الفيديو ده مش هيشتغل هنا. جرّب فيديو تاني.',
+                    'YouTube could not load. Check your connection.': 'يوتيوب مش راضي يحمّل. اتأكد من النت.',
                     'Repeat': 'تكرار',
                     'Auto-start next': 'ابدأ التالي تلقائيًا',
                     'min': 'دقيقة',
@@ -4743,7 +4755,8 @@
                     rain: '<path d="M7 15a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 .5 7"/><path d="m9 18-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>',
                     ocean: '<path d="M2.5 9c2 0 2-1.6 4-1.6S8.5 9 10.5 9s2-1.6 4-1.6S16.5 9 18.5 9s2-1.6 3-1.6"/><path d="M2.5 13.5c2 0 2-1.6 4-1.6s2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 3-1.6"/><path d="M2.5 18c2 0 2-1.6 4-1.6s2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 3-1.6"/>',
                     fire: '<path d="M12 3c.5 3.2 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2 1-3 2-4 .2 1.2.8 2 1.6 2.3C11 8.5 10.8 5.5 12 3z"/><path d="M10.2 17.2a1.9 1.9 0 0 0 3.6 0c0-1.2-1.2-1.8-1.8-3-.6 1.2-1.8 1.8-1.8 3z"/>',
-                    mine: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
+                    mine: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+                    yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>'
                 };
                 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></svg>',
                     IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg>',
@@ -4751,6 +4764,246 @@
                         $('#fxPp').innerHTML = p ? IC_PLAY : IC_PAUSE
                     };
                 ppI(true);
+
+                let ytP = null,
+                    ytRdy = null,
+                    ytOn = false,
+                    ytPlaying = false,
+                    ytApiP = null,
+                    ytQ = [],
+                    ytI = -1,
+                    ytCur = null,
+                    ytList = false;
+                const ytCache = new Map();
+                const ytNote = t => {
+                    const n = $('#fxYn');
+                    n.textContent = t || '';
+                    n.hidden = !t
+                };
+                const ytParse = s => {
+                    let u;
+                    try {
+                        u = new URL(String(s).trim())
+                    } catch (e) {
+                        return null
+                    }
+                    if (!/^https?:$/.test(u.protocol)) return null;
+                    const h = u.hostname.replace(/^(www|m|music)\./, ''),
+                        p = u.pathname.split('/').filter(Boolean);
+                    let v = '';
+                    if (h === 'youtu.be') v = p[0] || '';
+                    else if (h === 'youtube.com' || h === 'youtube-nocookie.com') v = p[0] === 'watch' ? u.searchParams.get('v') || '' : ['shorts', 'embed', 'live'].includes(p[0]) ? p[1] || '' : '';
+                    else return null;
+                    if (/^[\w-]{11}$/.test(v)) return { id: v };
+                    const l = u.searchParams.get('list') || '';
+                    return /^[\w-]{10,64}$/.test(l) ? { list: l } : null
+                };
+                const ytApi = () => ytApiP || (ytApiP = new Promise((ok, no) => {
+                    if (window.YT && YT.Player) return ok();
+                    const prev = window.onYouTubeIframeAPIReady;
+                    window.onYouTubeIframeAPIReady = () => {
+                        if (prev) prev();
+                        ok()
+                    };
+                    const s = document.createElement('script');
+                    s.src = 'https://www.youtube.com/iframe_api';
+                    s.onerror = () => {
+                        ytApiP = null;
+                        no(new Error('youtube'))
+                    };
+                    document.head.appendChild(s)
+                }));
+                const ytPp = () => {
+                    $('#fxYPp').innerHTML = ytPlaying ? IC_PAUSE : IC_PLAY
+                };
+                const ytEv = e => {
+                    if (e.data === 1) {
+                        ytPlaying = true;
+                        ytPp();
+                        onSoundPlay({ pause: ytStop })
+                    } else if (e.data === 2) {
+                        ytPlaying = false;
+                        ytPp();
+                        if (wantSound) timerStopFromSound()
+                    } else if (e.data === 0) {
+                        ytPlaying = false;
+                        ytPp();
+                        if (ytList) return;
+                        if (ytQ.length > 1) ytSkip(1);
+                        else if (D.rep) {
+                            ytP.seekTo(0, true);
+                            ytP.playVideo()
+                        }
+                    }
+                };
+                const ytErr = () => {
+                    ytPlaying = false;
+                    ytPp();
+                    ytNote(tr('This video cannot be played here. Try another one.'));
+                    if (!ytList && ytQ.length > 1) ytSkip(1);
+                    else soundFailed()
+                };
+                const ytEnsure = x => {
+                    if (ytP) return ytRdy;
+                    ytRdy = new Promise(ok => {
+                        const vars = { playsinline: 1, rel: 0, autoplay: 1, origin: location.origin },
+                            o = {
+                                width: '100%',
+                                height: '100%',
+                                playerVars: vars,
+                                events: {
+                                    onReady: () => {
+                                        ytOn = true;
+                                        ytP.setVolume(D.vol);
+                                        ok()
+                                    },
+                                    onStateChange: ytEv,
+                                    onError: ytErr
+                                }
+                            };
+                        if (x.id) o.videoId = x.id;
+                        else {
+                            vars.listType = 'playlist';
+                            vars.list = x.list
+                        }
+                        ytP = new YT.Player('fxYv', o)
+                    });
+                    return ytRdy
+                };
+                const ytLoad = async x => {
+                    $('#fxYw').hidden = false;
+                    try {
+                        await ytApi()
+                    } catch (e) {
+                        ytNote(tr('YouTube could not load. Check your connection.'));
+                        return
+                    }
+                    if (cur !== 'yt') return;
+                    wantSound = true;
+                    if (!ytP) {
+                        ytEnsure(x);
+                        return
+                    }
+                    await ytRdy;
+                    if (cur !== 'yt') return;
+                    if (x.id) ytP.loadVideoById(x.id);
+                    else ytP.loadPlaylist({ listType: 'playlist', list: x.list, index: 0 })
+                };
+                function ytStop() {
+                    if (ytOn) try {
+                        ytP.pauseVideo()
+                    } catch (e) {}
+                }
+                function ytSkip(d) {
+                    if (!ytOn) return;
+                    wantSound = true;
+                    if (ytList) return d > 0 ? ytP.nextVideo() : ytP.previousVideo();
+                    if (ytQ.length > 1) {
+                        ytI = (ytI + d + ytQ.length) % ytQ.length;
+                        ytCur = ytQ[ytI];
+                        ytRender();
+                        return ytLoad(ytCur)
+                    }
+                    ytP.seekTo(0, true);
+                    ytP.playVideo()
+                }
+                function ytRender() {
+                    $('#fxYr').innerHTML = ytQ.map((x, i) => `<button type="button" class="fx-yi${ytCur === x ? ' on' : ''}" data-y="${i}">${x.thumbnail ? `<img src="${esc(x.thumbnail)}" alt="" loading="lazy">` : ''}<span>${esc(x.title)}</span></button>`).join('');
+                    $('#fxYNm').textContent = ytCur && ytCur.title || ''
+                }
+                function ytPick(i) {
+                    if (!ytQ[i]) return;
+                    ytI = i;
+                    ytCur = ytQ[i];
+                    ytList = false;
+                    ytNote('');
+                    ytGo()
+                }
+                function ytGo() {
+                    if (cur !== 'yt') return setSt('yt');
+                    stopAll();
+                    startSt('yt');
+                    if (!run) {
+                        clearTimeout(pvT);
+                        pvT = setTimeout(() => {
+                            if (!run) stopAll()
+                        }, 3000)
+                    }
+                    renderSt()
+                }
+                const ytFind = async q => {
+                    const k = q.toLowerCase();
+                    if (ytCache.has(k)) return ytCache.get(k);
+                    const cfg = window.NX_CHAT || {};
+                    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) throw Object.assign(new Error('config'), { code: 'not_configured' });
+                    const ac = new AbortController(),
+                        tm = setTimeout(() => ac.abort(), 15000);
+                    let r;
+                    try {
+                        r = await fetch(cfg.SUPABASE_URL.replace(/\/+$/, '') + '/functions/v1/youtube-search', {
+                            method: 'POST',
+                            signal: ac.signal,
+                            headers: {
+                                'content-type': 'application/json',
+                                apikey: cfg.SUPABASE_ANON_KEY,
+                                authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY
+                            },
+                            body: JSON.stringify({ q })
+                        })
+                    } finally {
+                        clearTimeout(tm)
+                    }
+                    const j = await r.json().catch(() => ({}));
+                    if (!r.ok) throw Object.assign(new Error('search'), { code: j.error || '' });
+                    const list = Array.isArray(j.results) ? j.results.slice(0, 10) : [];
+                    if (ytCache.size > 30) ytCache.clear();
+                    ytCache.set(k, list);
+                    return list
+                };
+                $('#fxYf').onsubmit = async e => {
+                    e.preventDefault();
+                    const q = $('#fxYq').value.trim().replace(/\s+/g, ' ');
+                    if (!q) return ytNote(tr('Type a few words to search.'));
+                    ytNote(tr('Searching…'));
+                    ytQ = [];
+                    ytRender();
+                    try {
+                        ytQ = await ytFind(q);
+                        ytRender();
+                        ytNote(ytQ.length ? '' : tr('No results. Try other words.'))
+                    } catch (err) {
+                        ytNote(tr(err.code === 'not_configured' ? 'Search is not ready yet. The site owner needs to set it up. You can paste a YouTube link instead.' : 'Search is not available right now. Try again later or paste a link.'))
+                    }
+                };
+                $('#fxYr').onclick = e => {
+                    const b = e.target.closest('[data-y]');
+                    if (b) ytPick(+b.dataset.y)
+                };
+                $('#fxYu').onsubmit = e => {
+                    e.preventDefault();
+                    const x = ytParse($('#fxYl').value);
+                    if (!x) return ytNote(tr('Could not find a video or playlist in that link.'));
+                    $('#fxYl').value = '';
+                    ytQ = [];
+                    ytI = -1;
+                    ytCur = x;
+                    ytList = !!x.list;
+                    ytRender();
+                    ytNote('');
+                    ytGo()
+                };
+                $('#fxYPp').onclick = () => {
+                    if (!ytOn) return;
+                    if (ytPlaying) ytP.pauseVideo();
+                    else {
+                        wantSound = true;
+                        ytP.playVideo();
+                        pv3()
+                    }
+                };
+                $('#fxYPv').onclick = () => ytSkip(-1);
+                $('#fxYNx').onclick = () => ytSkip(1);
+                ytPp();
 
                 function stopAll() {
                     wantSound = false;
@@ -4779,6 +5032,7 @@
                         }, 180)
                     }
                     if (aud) aud.pause();
+                    ytStop();
                     if (typeof saStop === 'function') saStop()
                 }
 
@@ -4828,6 +5082,11 @@
                     } else if (id === 'mine') {
                         playing = id;
                         loadList().then(() => play(pi))
+                    } else if (id === 'yt') {
+                        if (ytCur) {
+                            playing = id;
+                            ytLoad(ytCur)
+                        }
                     }
                 }
                 let held = false;
@@ -4873,6 +5132,7 @@
                     if (playing) {
                         saStop();
                         if (aud) aud.pause();
+                        ytStop();
                         held = true
                     }
                     renderSt()
@@ -4883,6 +5143,8 @@
                     wantSound = true;
                     if (cur === 'mine') {
                         if (aud) aud.play().catch(() => {})
+                    } else if (cur === 'yt') {
+                        if (ytOn) ytP.playVideo()
                     } else if (sa) sa.play().catch(() => {})
                 }
 
@@ -4910,9 +5172,12 @@
                         ['rain', 'Rain'],
                         ['ocean', 'Ocean waves'],
                         ['fire', 'Fireplace'],
-                        ['mine', 'My music']
+                        ['mine', 'My music'],
+                        ['yt', 'YouTube']
                     ].map(([k, l]) => `<button type="button" data-s="${k}" class="${k===cur?'on':''}" aria-pressed="${k===cur}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${tr(l)}</span></button>`).join('');
                     $('#fxMine').hidden = cur !== 'mine';
+                    $('#fxYt').hidden = cur !== 'yt';
+                    if (cur === 'yt') ytRender();
                     $('#fxMb').classList.toggle('live', cur !== 'off');
                     if (cur === 'mine') renderList();
                     window.NXFocus && NXFocus._r && NXFocus._r()
@@ -4957,7 +5222,7 @@
                         }
                         const urlChanged = s.snd === 'shared' && NXFocus._sharedUrl !== s.url;
                         NXFocus._sharedUrl = s.url || '';
-                        cur = s.snd === 'shared' && !s.url ? 'off' : (s.snd || 'off');
+                        cur = s.snd === 'yt' || (s.snd === 'shared' && !s.url) ? 'off' : (s.snd || 'off');
                         render();
                         if (urlChanged && run) {
                             stopAll();
@@ -5044,7 +5309,8 @@
                     volUI();
                     if (MG) MG.gain.value = D.vol / 100 * .9;
                     if (aud) aud.volume = D.vol / 100;
-                    if (sa) sa.volume = D.vol / 100
+                    if (sa) sa.volume = D.vol / 100;
+                    if (ytOn) ytP.setVolume(D.vol)
                 };
                 $('#fxMb').onclick = () => {
                     const m = $('#fxMusic');
