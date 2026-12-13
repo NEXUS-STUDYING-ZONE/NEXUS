@@ -6738,33 +6738,15 @@
             outline-offset: 2px
         }
 
-        .fx-yl {
-            border-style: dashed;
-            border-color: rgba(138, 166, 255, .5);
-            background: rgba(138, 166, 255, .06);
-            box-shadow: none
-        }
-
-        .fx-yl:focus-within {
-            border-color: rgba(138, 166, 255, .9);
-            box-shadow: 0 0 0 3px rgba(138, 166, 255, .15);
-            background: rgba(138, 166, 255, .11)
-        }
-
-        .fx-yl .fx-yg {
-            stroke: #8aa6ff
-        }
-
-        .fx-yl button {
-            background: rgba(255, 255, 255, .1);
-            color: inherit;
-            border: 1px solid rgba(255, 255, 255, .2);
-            box-shadow: none
-        }
-
-        .fx-yl button:hover {
-            background: rgba(255, 255, 255, .16);
-            box-shadow: none
+        .fx-yname {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: .85;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-height: 1.2em
         }
 
         .fx-yn {

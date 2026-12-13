@@ -3884,14 +3884,13 @@
                     'Add songs': 'إضافة أغاني',
                     'YouTube': 'يوتيوب',
                     'Search YouTube': 'ابحث في يوتيوب',
-                    'Or paste a YouTube link': 'أو الصق رابط يوتيوب',
-                    'Play link': 'شغّل الرابط',
+                    'Search YouTube or paste a link': 'ابحث في يوتيوب أو الصق رابط',
                     'Searching…': 'جاري البحث…',
                     'Type a few words to search.': 'اكتب كلمة أو كلمتين للبحث.',
                     'No results. Try other words.': 'ما فيش نتايج. جرّب كلمات تانية.',
                     'Could not find a video or playlist in that link.': 'مش لاقي فيديو أو قائمة تشغيل في الرابط ده.',
-                    'Search is not ready yet. The site owner needs to set it up. You can paste a YouTube link instead.': 'البحث لسه مش جاهز، لازم يتضبط الأول. تقدر تلصق رابط يوتيوب بدلها.',
-                    'Search is not available right now. Try again later or paste a link.': 'البحث مش شغال دلوقتي. جرّب بعدين أو الصق رابط.',
+                    'Search is not ready yet. The site owner needs to set it up. Links still work.': 'البحث لسه مش جاهز، لازم يتضبط الأول. الروابط شغّالة عادي.',
+                    'Search is not available right now. Try again later.': 'البحث مش شغال دلوقتي. جرّب بعدين.',
                     'This video cannot be played here. Try another one.': 'الفيديو ده مش هيشتغل هنا. جرّب فيديو تاني.',
                     'YouTube could not load. Check your connection.': 'يوتيوب مش راضي يحمّل. اتأكد من النت.',
                     'Repeat': 'تكرار',
@@ -4768,7 +4767,6 @@
                 let ytP = null,
                     ytRdy = null,
                     ytOn = false,
-                    ytPlaying = false,
                     ytApiP = null,
                     ytQ = [],
                     ytI = -1,
@@ -4813,21 +4811,12 @@
                     };
                     document.head.appendChild(s)
                 }));
-                const ytPp = () => {
-                    $('#fxYPp').innerHTML = ytPlaying ? IC_PAUSE : IC_PLAY
-                };
                 const ytEv = e => {
                     if (e.data === 1) {
-                        ytPlaying = true;
-                        ytPp();
                         onSoundPlay({ pause: ytStop })
                     } else if (e.data === 2) {
-                        ytPlaying = false;
-                        ytPp();
                         if (wantSound) timerStopFromSound()
                     } else if (e.data === 0) {
-                        ytPlaying = false;
-                        ytPp();
                         if (ytList) return;
                         if (ytQ.length > 1) ytSkip(1);
                         else if (D.rep) {
@@ -4837,8 +4826,6 @@
                     }
                 };
                 const ytErr = () => {
-                    ytPlaying = false;
-                    ytPp();
                     ytNote(tr('This video cannot be played here. Try another one.'));
                     if (!ytList && ytQ.length > 1) ytSkip(1);
                     else soundFailed()
@@ -4960,30 +4947,11 @@
                     ytCache.set(k, list);
                     return list
                 };
-                $('#fxYf').onsubmit = async e => {
-                    e.preventDefault();
-                    const q = $('#fxYq').value.trim().replace(/\s+/g, ' ');
-                    if (!q) return ytNote(tr('Type a few words to search.'));
-                    ytNote(tr('Searching…'));
-                    ytQ = [];
-                    ytRender();
-                    try {
-                        ytQ = await ytFind(q);
-                        ytRender();
-                        ytNote(ytQ.length ? '' : tr('No results. Try other words.'))
-                    } catch (err) {
-                        ytNote(tr(err.code === 'not_configured' ? 'Search is not ready yet. The site owner needs to set it up. You can paste a YouTube link instead.' : 'Search is not available right now. Try again later or paste a link.'))
-                    }
-                };
-                $('#fxYr').onclick = e => {
-                    const b = e.target.closest('[data-y]');
-                    if (b) ytPick(+b.dataset.y)
-                };
-                $('#fxYu').onsubmit = e => {
-                    e.preventDefault();
-                    const x = ytParse($('#fxYl').value);
+                const ytIsLink = s => /^(https?:\/\/|www\.)/i.test(s) || /(^|[\/.])(youtube\.com|youtu\.be|youtube-nocookie\.com)(?=[\/?#]|$)/i.test(s);
+                const ytPlayLink = q => {
+                    const x = ytParse(/^https?:\/\//i.test(q) ? q : 'https://' + q);
                     if (!x) return ytNote(tr('Could not find a video or playlist in that link.'));
-                    $('#fxYl').value = '';
+                    $('#fxYq').value = '';
                     ytQ = [];
                     ytI = -1;
                     ytCur = x;
@@ -4992,18 +4960,26 @@
                     ytNote('');
                     ytGo()
                 };
-                $('#fxYPp').onclick = () => {
-                    if (!ytOn) return;
-                    if (ytPlaying) ytP.pauseVideo();
-                    else {
-                        wantSound = true;
-                        ytP.playVideo();
-                        pv3()
+                $('#fxYf').onsubmit = async e => {
+                    e.preventDefault();
+                    const q = $('#fxYq').value.trim().replace(/\s+/g, ' ');
+                    if (!q) return ytNote(tr('Type a few words to search.'));
+                    if (ytIsLink(q)) return ytPlayLink(q);
+                    ytNote(tr('Searching…'));
+                    ytQ = [];
+                    ytRender();
+                    try {
+                        ytQ = await ytFind(q);
+                        ytRender();
+                        ytNote(ytQ.length ? '' : tr('No results. Try other words.'))
+                    } catch (err) {
+                        ytNote(tr(err.code === 'not_configured' ? 'Search is not ready yet. The site owner needs to set it up. Links still work.' : 'Search is not available right now. Try again later.'))
                     }
                 };
-                $('#fxYPv').onclick = () => ytSkip(-1);
-                $('#fxYNx').onclick = () => ytSkip(1);
-                ytPp();
+                $('#fxYr').onclick = e => {
+                    const b = e.target.closest('[data-y]');
+                    if (b) ytPick(+b.dataset.y)
+                };
 
                 function stopAll() {
                     wantSound = false;
