@@ -4904,7 +4904,7 @@
                 }
                 const ytPh = () => {
                     const q = $('#fxYq');
-                    if (q) q.placeholder = tr(q.dataset.ph)
+                    if (q) q.placeholder = 'Search'
                 };
                 ytPh();
                 addEventListener('nexa:lang', ytPh);

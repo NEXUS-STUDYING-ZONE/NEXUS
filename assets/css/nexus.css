@@ -11482,3 +11482,66 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     background: rgba(238, 241, 255, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='%23eef1ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat;
     cursor: pointer
 }
+
+/* Search box label: the "Search" placeholder sits in the box, and moves up to a small label
+   above the text when the box is tapped or has text. The input is 16px so iPhones do not zoom. */
+.fx-yq .fx-yb {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 42px;
+    cursor: text
+}
+
+.fx-yq .fx-yb input {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    bottom: 4px;
+    width: 100%;
+    height: auto;
+    padding: 0 4px;
+    font-size: 16px;
+    line-height: 26px
+}
+
+.fx-yq .fx-yb input::placeholder {
+    color: transparent;
+    opacity: 1
+}
+
+.fx-ylab {
+    position: absolute;
+    inset-inline-start: 4px;
+    top: 25px;
+    max-width: calc(100% - 8px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    color: inherit;
+    opacity: .5;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: top .18s ease, font-size .18s ease, transform .18s ease, opacity .18s ease, color .18s ease
+}
+
+.fx-yq input:focus ~ .fx-ylab,
+.fx-yq input:not(:placeholder-shown) ~ .fx-ylab {
+    top: 1px;
+    transform: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    opacity: .95;
+    color: #7ef0d8
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-ylab {
+        transition: none
+    }
+}
