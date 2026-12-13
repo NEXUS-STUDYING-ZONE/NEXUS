@@ -6707,11 +6707,6 @@
             appearance: none
         }
 
-        .fx-yq input::placeholder {
-            color: inherit;
-            opacity: .5
-        }
-
         .fx-yq button {
             flex: none;
             min-height: 40px;
@@ -11391,6 +11386,7 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     flex-direction: row;
     justify-content: center;
     gap: 6px;
+    min-height: 40px;
     padding: 8px 6px;
     font-size: 11.5px;
     border-radius: 14px
@@ -11413,29 +11409,59 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     }
 }
 
-/* Now-playing card: the small player sits beside the song name so the results list still has room */
+/* Now-playing card: picture of the song and a short name only. The sound comes from the
+   YouTube player, which stays out of sight (see .fx-yhide), so no video frame is shown. */
 .fx-yw {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center
+    gap: 8px
 }
 
-.fx-yw > .fx-ynow {
-    flex-basis: 100%
+.fx-ycard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0
 }
 
-.fx-yw > #fxYv {
+.fx-yth {
     flex: none;
-    width: 132px
+    width: 96px;
+    height: 54px;
+    max-width: 40%;
+    object-fit: cover;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3)
 }
 
-.fx-yw > .fx-yname {
+.fx-yth[hidden] {
+    display: none
+}
+
+.fx-ycard > .fx-yname {
     flex: 1 1 0;
     min-width: 0;
     margin: 0;
+    display: block;
     overflow: hidden;
+    white-space: nowrap;
     text-overflow: ellipsis;
-    white-space: nowrap
+    word-break: normal
+}
+
+/* The player keeps running but is not shown: clipped to a zero-size box */
+.fx-yhide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+    pointer-events: none
+}
+
+.fx-yhide iframe {
+    width: 200px;
+    height: 113px
 }
 
 .fx-yt {
@@ -11466,20 +11492,18 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     color: #eef1ff
 }
 
-.fx-yq input::placeholder,
-:root[data-theme="dark"] .fx-yq input::placeholder {
-    color: rgba(238, 241, 255, .5);
-    opacity: 1
-}
-
+/* Clear (x) icon: the visible circle stays 16px, but the tappable area is 40px */
 .fx-yq input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
+    box-sizing: content-box;
     width: 16px;
     height: 16px;
-    margin: 0;
+    margin: 0 -12px 0 0;
+    padding: 12px;
     border-radius: 50%;
-    background: rgba(238, 241, 255, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='%23eef1ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+    background: rgba(238, 241, 255, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7 7 17' stroke='%23eef1ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat padding-box;
+    background-clip: content-box;
     cursor: pointer
 }
 
@@ -11506,11 +11530,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     line-height: 26px
 }
 
-.fx-yq .fx-yb input::placeholder {
-    color: transparent;
-    opacity: 1
-}
-
 .fx-ylab {
     position: absolute;
     inset-inline-start: 4px;
@@ -11530,7 +11549,7 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
 }
 
 .fx-yq input:focus ~ .fx-ylab,
-.fx-yq input:not(:placeholder-shown) ~ .fx-ylab {
+.fx-yq input.has-v ~ .fx-ylab {
     top: 1px;
     transform: none;
     font-size: 11px;

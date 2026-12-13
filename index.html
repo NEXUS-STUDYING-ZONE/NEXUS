@@ -40,7 +40,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-800-latin-40a9e3a1.woff2">
     <link rel="stylesheet" href="assets/css/typefaces.css?v=17" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="assets/css/typefaces.css?v=17"></noscript>
-    <link rel="stylesheet" href="assets/css/nexus.css?v=36">
+    <link rel="stylesheet" href="assets/css/nexus.css?v=38">
     <link rel="stylesheet" href="assets/css/nexus-wordmark.css?v=2">
     <link rel="stylesheet" href="assets/css/timer-mini.css?v=17">
     <link rel="stylesheet" href="assets/css/timer-room.css?v=1">
@@ -336,13 +336,16 @@
                         <p class="fx-hint" data-t>Tap a sound to preview it for 3 seconds. It plays while the timer runs.</p>
                         <label class="fx-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l5 4v-13l-5 4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></svg><input type="range" id="fxVol" min="0" max="100" aria-label="Volume"><output id="fxVv">60%</output></label>
                         <div class="fx-yt" id="fxYt" hidden>
-                            <form class="fx-yq" id="fxYf"><svg class="fx-yg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="fx-yb"><input type="search" id="fxYq" maxlength="200" placeholder="Search" aria-label="Search a song, or paste a YouTube link to play it" autocomplete="off" enterkeyhint="search"><span class="fx-ylab" aria-hidden="true">Search</span></span><button type="submit" data-t>Search</button></form>
+                            <form class="fx-yq" id="fxYf"><svg class="fx-yg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="fx-yb"><input type="search" id="fxYq" maxlength="200" aria-label="Search a song, or paste a YouTube link to play it" autocomplete="off" enterkeyhint="search"><span class="fx-ylab" data-t aria-hidden="true">Search</span></span><button type="submit" data-t>Search</button></form>
                             <p class="fx-yn" id="fxYn" hidden></p>
                             <div class="fx-yw" id="fxYw" hidden>
                                 <span class="fx-ynow" data-t>Now playing</span>
-                                <div id="fxYv"></div>
-                                <p class="fx-yname" id="fxYNm"></p>
+                                <div class="fx-ycard">
+                                    <img class="fx-yth" id="fxYth" alt="" hidden>
+                                    <p class="fx-yname" id="fxYNm"></p>
+                                </div>
                             </div>
+                            <div class="fx-yhide" aria-hidden="true"><div id="fxYv"></div></div>
                             <p class="fx-yhd" id="fxYhd" hidden data-t>Results</p>
                             <div class="fx-yr" id="fxYr"></div>
                         </div>
@@ -487,7 +490,7 @@
     <script src="assets/js/push-settings.js"></script>
     <script src="assets/js/color-picker.js?v=2"></script>
     <script defer src="assets/js/board-host.js?v=3"></script>
-    <script defer src="assets/js/nexus.js?v=35"></script>
+    <script defer src="assets/js/nexus.js?v=36"></script>
     <script defer src="assets/js/timer-room.js?v=1"></script>
     <script defer src="nexus-offline.js?v=1"></script>
     <script defer src="assets/js/section-loader.js?v=19"></script>

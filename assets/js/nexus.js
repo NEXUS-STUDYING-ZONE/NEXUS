@@ -4816,6 +4816,7 @@
                 }));
                 const ytEv = e => {
                     if (e.data === 1) {
+                        ytMetaFill();
                         onSoundPlay({ pause: ytStop })
                     } else if (e.data === 2) {
                         if (wantSound) timerStopFromSound()
@@ -4838,8 +4839,8 @@
                     ytRdy = new Promise(ok => {
                         const vars = { playsinline: 1, rel: 0, autoplay: 1, origin: location.origin },
                             o = {
-                                width: '100%',
-                                height: '100%',
+                                width: 200,
+                                height: 113,
                                 playerVars: vars,
                                 events: {
                                     onReady: () => {
@@ -4899,21 +4900,55 @@
                 }
                 function ytRender() {
                     $('#fxYr').innerHTML = ytQ.map((x, i) => `<button type="button" class="fx-yi${ytCur === x ? ' on' : ''}" data-y="${i}">${x.thumbnail ? `<img src="${esc(x.thumbnail)}" alt="" loading="lazy">` : ''}<span>${esc(x.title)}</span></button>`).join('');
-                    $('#fxYNm').textContent = ytCur && ytCur.title || '';
+                    ytNow();
                     $('#fxYhd').hidden = !ytQ.length
                 }
-                const ytPh = () => {
-                    const q = $('#fxYq');
-                    if (q) q.placeholder = 'Search'
+                // Now-playing card: picture of the song and a short name only (no video frame).
+                // The sound itself comes from the same player, which is kept out of sight.
+                const ytVidOf = x => x && (x.id || x.mv) || '';
+                const ytShort = t => {
+                    const a = Array.from(String(t || '').replace(/\s+/g, ' ').trim());
+                    return a.length > 40 ? a.slice(0, 39).join('').trimEnd() + '…' : a.join('')
                 };
-                ytPh();
-                addEventListener('nexa:lang', ytPh);
+                function ytNow() {
+                    const x = ytCur || {},
+                        vid = ytVidOf(x),
+                        src = x.thumbnail || (vid ? 'https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg' : ''),
+                        im = $('#fxYth');
+                    $('#fxYNm').textContent = ytShort(x.title || x.mt) || (x.list ? tr('Playlist') : '');
+                    if (src) {
+                        if (im.dataset.src !== src) {
+                            im.dataset.src = src;
+                            im.src = src
+                        }
+                        im.hidden = false
+                    } else {
+                        im.hidden = true;
+                        im.removeAttribute('src');
+                        delete im.dataset.src
+                    }
+                }
+                // Links and playlists have no title or picture of their own: take them from the player once it plays
+                function ytMetaFill() {
+                    if (!ytOn || !ytCur) return;
+                    try {
+                        const d = ytP.getVideoData ? ytP.getVideoData() : null;
+                        if (!d) return;
+                        ytCur.mt = d.title || ytCur.mt || '';
+                        ytCur.mv = d.video_id || ytCur.mv || '';
+                        ytNow()
+                    } catch (e) {}
+                }
+                $('#fxYth').onerror = () => {
+                    $('#fxYth').hidden = true
+                };
                 function ytPick(i) {
                     if (!ytQ[i]) return;
                     ytI = i;
                     ytCur = ytQ[i];
                     ytList = false;
                     ytNote('');
+                    ytRender();
                     ytGo()
                 }
                 function ytGo() {
@@ -4962,6 +4997,7 @@
                     const x = ytParse(/^https?:\/\//i.test(q) ? q : 'https://' + q);
                     if (!x) return ytNote(tr('Could not find a video or playlist in that link.'));
                     $('#fxYq').value = '';
+                    ytQf();
                     ytQ = [];
                     ytI = -1;
                     ytCur = x;
@@ -4970,6 +5006,10 @@
                     ytNote('');
                     ytGo()
                 };
+                // Floating "Search" label: lifted when the box has text (CSS also lifts it on focus)
+                const ytQf = () => $('#fxYq').classList.toggle('has-v', !!$('#fxYq').value);
+                $('#fxYq').addEventListener('input', ytQf);
+                $('#fxYq').addEventListener('search', ytQf);
                 $('#fxYf').onsubmit = async e => {
                     e.preventDefault();
                     const q = $('#fxYq').value.trim().replace(/\s+/g, ' ');
