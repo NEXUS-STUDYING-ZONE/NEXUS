@@ -3923,7 +3923,7 @@
                     })()),
                     save2 = () => {
                         try {
-                            localStorage.setItem(FK, JSON.stringify(D))
+                            localStorage.setItem(FK, JSON.stringify(window.__nxRoomSnap ? Object.assign({}, D, window.__nxRoomSnap) : D))
                         } catch (e) {}
                     };
                 const ST = $('#fxStage'),
@@ -4091,7 +4091,8 @@
                     $('#fxAuto').checked = !!D.auto;
                     $('#fxStat').textContent = tr('Sessions today') + ': ' + D.n + ' · ' + tr('Focus time') + ': ' + D.min + ' ' + tr('min');
                     dialSync();
-                    window.__nxAwake && window.__nxAwake(run)
+                    window.__nxAwake && window.__nxAwake(run);
+                    window.NXFocus && NXFocus._r && NXFocus._r()
                 }
                 function mode(m) {
                     pausedBySound = false;
@@ -4674,6 +4675,7 @@
                     }
                     if (aud.src) URL.revokeObjectURL(aud.src);
                     aud.src = URL.createObjectURL(pl[pi].blob);
+                    window.NXFocus && NXFocus._t && NXFocus._t(pl[pi]);
                     aud.volume = D.vol / 100;
                     aud.loop = !!D.rep;
                     wantSound = true;
@@ -4813,14 +4815,14 @@
                     }
                     sa.loop = true;
                     sa.volume = D.vol / 100;
-                    sa.src = (window.NXPRE && NXPRE.url[id]) || SND_SRC[id];
+                    sa.src = id === 'shared' ? ((window.NXFocus && NXFocus._sharedUrl) || '') : ((window.NXPRE && NXPRE.url[id]) || SND_SRC[id]);
                     wantSound = true;
                     sa.play().catch(() => {})
                 }
 
                 function startSt(id) {
                     stopAll();
-                    if (SND_SRC[id]) {
+                    if (SND_SRC[id] || id === 'shared') {
                         playing = id;
                         saPlay(id)
                     } else if (id === 'mine') {
@@ -4912,8 +4914,120 @@
                     ].map(([k, l]) => `<button type="button" data-s="${k}" class="${k===cur?'on':''}" aria-pressed="${k===cur}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${tr(l)}</span></button>`).join('');
                     $('#fxMine').hidden = cur !== 'mine';
                     $('#fxMb').classList.toggle('live', cur !== 'off');
-                    if (cur === 'mine') renderList()
+                    if (cur === 'mine') renderList();
+                    window.NXFocus && NXFocus._r && NXFocus._r()
                 }
+                window.NXFocus = Object.assign(window.NXFocus || {}, {
+                    get: () => ({
+                        fm,
+                        f: D.f,
+                        s: D.s,
+                        l: D.l,
+                        run,
+                        act,
+                        end: run ? end : 0,
+                        rem: run ? left() : rem,
+                        skin: SK(),
+                        snd: cur,
+                        auto: D.auto ? 1 : 0
+                    }),
+                    set: (s, off) => {
+                        ['f', 's', 'l'].forEach(m => {
+                            if (s[m]) D[m] = clampM(m, s[m])
+                        });
+                        D.auto = s.auto ? 1 : 0;
+                        const sk = $('#fxSkin');
+                        if (s.skin && s.skin !== SK() && sk.onclick) sk.onclick.call(sk);
+                        clearInterval(tk);
+                        pausedBySound = false;
+                        fm = s.fm;
+                        if (s.run) {
+                            end = s.end - off;
+                            rem = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                            run = true;
+                            act = true;
+                            tk = setInterval(tick, 250);
+                            try {
+                                if (AC && AC.state === 'suspended') AC.resume()
+                            } catch (e) {}
+                        } else {
+                            run = false;
+                            act = !!s.act;
+                            rem = s.rem
+                        }
+                        const urlChanged = s.snd === 'shared' && NXFocus._sharedUrl !== s.url;
+                        NXFocus._sharedUrl = s.url || '';
+                        cur = s.snd === 'shared' && !s.url ? 'off' : (s.snd || 'off');
+                        render();
+                        if (urlChanged && run) {
+                            stopAll();
+                            startSt('shared');
+                            renderSt()
+                        } else soundSync()
+                    },
+                    act: {
+                        toggle: () => start(),
+                        reset: () => $('#fxReset').onclick(),
+                        skip: () => $('#fxSkip').onclick(),
+                        mode: m => mode(m),
+                        len: v => {
+                            if (act) return false;
+                            D[fm] = clampM(fm, v);
+                            rem = len(fm);
+                            save2();
+                            render();
+                            return true
+                        },
+                        skin: () => {
+                            const b = $('#fxSkin');
+                            if (b.onclick) b.onclick.call(b)
+                        },
+                        snd: id => setSt(id),
+                        auto: v => {
+                            D.auto = v ? 1 : 0;
+                            save2();
+                            render()
+                        }
+                    },
+                    snap: () => ({
+                        f: D.f,
+                        s: D.s,
+                        l: D.l,
+                        skin: SK(),
+                        auto: D.auto ? 1 : 0,
+                        cur
+                    }),
+                    enter: sn => {
+                        window.__nxRoomSnap = {
+                            f: sn.f,
+                            s: sn.s,
+                            l: sn.l,
+                            skin: sn.skin,
+                            auto: sn.auto
+                        }
+                    },
+                    leave: sn => {
+                        delete window.__nxRoomSnap;
+                        D.f = sn.f;
+                        D.s = sn.s;
+                        D.l = sn.l;
+                        D.auto = sn.auto;
+                        const sk = $('#fxSkin');
+                        if (sn.skin !== SK() && sk.onclick) sk.onclick.call(sk);
+                        clearInterval(tk);
+                        run = false;
+                        act = false;
+                        fm = 'f';
+                        rem = len('f');
+                        NXFocus._sharedUrl = '';
+                        stopAll();
+                        cur = sn.cur === 'shared' ? 'off' : sn.cur;
+                        held = false;
+                        save2();
+                        render();
+                        renderSt()
+                    }
+                });
                 $('#fxSt').onclick = e => {
                     const b = e.target.closest('[data-s]');
                     if (b) setSt(b.dataset.s)
@@ -7079,7 +7193,7 @@
                 im.src = u
             }
 
-            function apply(m) {
+            function apply(m, nosave) {
                 if (isC(m) && !urlOf(m)) m = 'cine';
                 mode = m;
                 const u = urlOf(m);
@@ -7091,11 +7205,41 @@
                 cv.__prof = null;
                 if (isC(m) && u) profile(u);
                 if (u) st.style.setProperty('--fx-bg-image', 'url("' + new URL(u, document.baseURI).href + '")');
-                try {
+                if (!nosave) try {
                     localStorage.setItem(KEY, m)
                 } catch (e) {}
-                if (cv.__go) cv.__go()
+                if (cv.__go) cv.__go();
+                window.NXFocus && NXFocus._r && NXFocus._r()
             }
+            window.NXFocusBg = {
+                get: () => mode,
+                isCustom: () => isC(mode),
+                set: (m, save) => apply(m, !save),
+                blob: async () => {
+                    const u = isC(mode) && urlOf(mode);
+                    if (!u) return null;
+                    return (await fetch(u)).blob()
+                },
+                setUrl: u => {
+                    mode = 'remote';
+                    st.style.removeProperty('--fx-digit');
+                    st.style.removeProperty('--fx-glow');
+                    st.dataset.bg = 'custom';
+                    cv.dataset.mode = 'img';
+                    cv.dataset.scene = 'custom';
+                    cv.__prof = null;
+                    profile(u);
+                    st.style.setProperty('--fx-bg-image', 'url("' + u + '")');
+                    if (cv.__go) cv.__go()
+                },
+                restore: () => {
+                    let m = 'cine';
+                    try {
+                        m = localStorage.getItem(KEY) || 'cine'
+                    } catch (e) {}
+                    apply(m, true)
+                }
+            };
             async function shrink(f) {
                 let src, w, h;
                 try {

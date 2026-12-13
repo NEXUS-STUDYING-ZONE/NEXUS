@@ -44,6 +44,9 @@ NEXUS هو مساحتك الشخصية للدراسة: مكان هادئ تحت�
 
 الصوت يتبع المؤقت: يعمل مع بدء التايمر، وعند **الإيقاف المؤقت** يتوقف ثم **يكمل من حيث توقف** عند الاستئناف. أما اختيار صوت والتايمر متوقف فيُسمعك **معاينة لثلاث ثوانٍ** فقط، وينطبق هذا أيضاً على موسيقاك الخاصة. ولموسيقاك زر **تكرار** يعيد الأغنية الحالية باستمرار.
 
+### التايمر المشترك
+من زر **الجلسة المشتركة** في مؤقت التركيز تنشئ جلسة برقم مكوّن من ثلاثة أرقام، أو تدخل رقم جلسة مفتوحة للانضمام إليها. الجميع يشارك نفس الوقت والعد التنازلي والمظهر والصوت. **المنشئ وحده** يغيّر الوقت والمظهر والأغنية ويتحكم بالتشغيل، ولبقية المستخدمين أن يطلبوا أي تغيير فيظهر للمنشئ طلب يقبله أو يرفضه. الموسيقى الخاصة بالمنشئ تُرفع مؤقتاً (حتى 25 ميجابايت) ليسمعها الجميع وتُحذف عند إنهاء الجلسة.
+
 ### السبورة الذكية
 سبورة بيضاء ترسم وتشرح وتعرض عليها. يمكنك تكبيرها لتملأ الشاشة.
 
@@ -95,6 +98,9 @@ A calm timer for study sessions, with three modes: **Focus**, **Short break** an
 
 The sound follows the timer: it plays when the timer starts, **pauses** when you pause the timer, and **continues from where it stopped** when you resume. Picking a sound while the timer is stopped plays only a **3-second preview**, and this applies to your own music too. Your own music also has a **repeat** button that keeps replaying the current song.
 
+### Shared timer
+Use the **shared session** button in the Focus Timer to create a session with a 3-digit number, or enter the number of an open session to join it. Everyone shares the same time, countdown, look and sound. **Only the host** changes the time, look and song and controls start/pause; everyone else can request a change, and the host accepts or declines it. The host's own music is uploaded temporarily (up to 25 MB) so everyone hears it, and is removed when the session ends.
+
 ### Smart Board
 A full smart whiteboard: pen, highlighter, eraser, shapes, text, sticky notes, emoji and stickers, images, lasso selection, laser pointer and hand, with many pages and paper styles, saved on this device and exportable as PDF. Expand it to fill the screen. The same tools are used to annotate PDF books in the Library reader.
 
@@ -111,7 +117,7 @@ Introduces the site and its idea.
 Books, notes and settings are saved on this device, and clearing your browser data will remove them. Account details, your profile and chat messages are stored on Supabase servers, and GIF searches go through the Klipy service.
 
 ## Tech
-HTML, CSS and JavaScript, with Supabase (accounts and chat) and a Cloudflare Worker (GIF search).
+HTML, CSS and JavaScript, with Supabase (accounts and chat) and a Cloudflare Worker (GIF search). Shared timer sessions use Supabase Realtime and one storage bucket (`supabase/timer-share.sql`).
 
 ---
 
