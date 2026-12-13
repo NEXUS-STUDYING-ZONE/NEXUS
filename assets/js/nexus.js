@@ -3885,6 +3885,9 @@
                     'YouTube': 'يوتيوب',
                     'Search YouTube': 'ابحث في يوتيوب',
                     'Search YouTube or paste a link': 'ابحث في يوتيوب أو الصق رابط',
+                    'Search a song, or paste a YouTube link to play it': 'ابحث عن أغنية، أو الصق لينك يوتيوب وهيشتغل على طول',
+                    'Now playing': 'بيشتغل دلوقتي',
+                    'Results': 'النتايج',
                     'Searching…': 'جاري البحث…',
                     'Type a few words to search.': 'اكتب كلمة أو كلمتين للبحث.',
                     'No results. Try other words.': 'ما فيش نتايج. جرّب كلمات تانية.',
@@ -4896,8 +4899,15 @@
                 }
                 function ytRender() {
                     $('#fxYr').innerHTML = ytQ.map((x, i) => `<button type="button" class="fx-yi${ytCur === x ? ' on' : ''}" data-y="${i}">${x.thumbnail ? `<img src="${esc(x.thumbnail)}" alt="" loading="lazy">` : ''}<span>${esc(x.title)}</span></button>`).join('');
-                    $('#fxYNm').textContent = ytCur && ytCur.title || ''
+                    $('#fxYNm').textContent = ytCur && ytCur.title || '';
+                    $('#fxYhd').hidden = !ytQ.length
                 }
+                const ytPh = () => {
+                    const q = $('#fxYq');
+                    if (q) q.placeholder = tr(q.dataset.ph)
+                };
+                ytPh();
+                addEventListener('nexa:lang', ytPh);
                 function ytPick(i) {
                     if (!ytQ[i]) return;
                     ytI = i;
