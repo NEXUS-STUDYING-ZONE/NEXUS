@@ -11606,3 +11606,57 @@ input::selection, textarea::selection {
     color: var(--sel-field);
     text-shadow: 0 0 8px var(--sel-field-glow)
 }
+
+/* ---- Per-section selection colours ----
+   Every page (.view) has its own base hue (--vh). All the selection colours of that page
+   (body, titles, headings, links, buttons, labels, cards, fields) are generated from it with
+   small hue shifts, so each page feels like its own colour family. Lightness and glow follow the theme. */
+:root {
+    --sel-s: 72%;  --sel-l: 30%;   /* text colour (light theme) */
+    --sel-gs: 95%; --sel-gl: 78%   /* glow colour (light theme) */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --sel-s: 96%;  --sel-l: 78%;
+        --sel-gs: 88%; --sel-gl: 50%
+    }
+}
+
+:root[data-theme="dark"] {
+    --sel-s: 96%;  --sel-l: 78%;
+    --sel-gs: 88%; --sel-gl: 50%
+}
+
+.view {
+    --vh: 165;
+    --sel-body:  hsl(var(--vh) var(--sel-s) var(--sel-l));
+    --sel-title: hsl(calc(var(--vh) + 32) var(--sel-s) var(--sel-l));
+    --sel-head:  hsl(calc(var(--vh) - 32) var(--sel-s) var(--sel-l));
+    --sel-label: hsl(calc(var(--vh) + 16) var(--sel-s) var(--sel-l));
+    --sel-card:  hsl(calc(var(--vh) - 16) var(--sel-s) var(--sel-l));
+    --sel-link:  hsl(calc(var(--vh) + 64) var(--sel-s) var(--sel-l));
+    --sel-btn:   hsl(calc(var(--vh) - 64) var(--sel-s) var(--sel-l));
+    --sel-field: hsl(calc(var(--vh) + 96) var(--sel-s) var(--sel-l));
+
+    --sel-body-glow:  hsl(var(--vh) var(--sel-gs) var(--sel-gl));
+    --sel-title-glow: hsl(calc(var(--vh) + 32) var(--sel-gs) var(--sel-gl));
+    --sel-head-glow:  hsl(calc(var(--vh) - 32) var(--sel-gs) var(--sel-gl));
+    --sel-label-glow: hsl(calc(var(--vh) + 16) var(--sel-gs) var(--sel-gl));
+    --sel-card-glow:  hsl(calc(var(--vh) - 16) var(--sel-gs) var(--sel-gl));
+    --sel-link-glow:  hsl(calc(var(--vh) + 64) var(--sel-gs) var(--sel-gl));
+    --sel-btn-glow:   hsl(calc(var(--vh) - 64) var(--sel-gs) var(--sel-gl));
+    --sel-field-glow: hsl(calc(var(--vh) + 96) var(--sel-gs) var(--sel-gl))
+}
+
+#v-home      { --vh: 165 }  /* teal */
+#v-library   { --vh: 28 }   /* amber */
+#v-calculator{ --vh: 215 }  /* blue */
+#v-tasks     { --vh: 138 }  /* green */
+#v-notes     { --vh: 52 }   /* yellow */
+#v-timetable { --vh: 325 }  /* pink */
+#v-focus     { --vh: 262 }  /* violet */
+#v-smartboard{ --vh: 190 }  /* cyan */
+#v-chat      { --vh: 292 }  /* magenta */
+#v-about     { --vh: 82 }   /* lime */
+#v-settings  { --vh: 355 }  /* coral */
