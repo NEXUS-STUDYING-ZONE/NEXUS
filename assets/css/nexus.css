@@ -11503,36 +11503,58 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     }
 }
 
-/* Selected text: soft site-accent wash, no shadow (light and dark themes) */
-::selection {
-    background: rgba(47, 166, 138, .28)
+/* Selected text: no background box, site colours only; headings and form fields get their own site colours (light and dark themes) */
+:root {
+    --sel-text: #278f79;
+    --sel-head: #6d28d9;
+    --sel-link: #3b6fb6;
+    --sel-field: #3b1d8f
 }
 
-input::selection,
-textarea::selection {
-    background: rgba(47, 166, 138, .28)
-}
-
-::-moz-selection {
-    background: rgba(47, 166, 138, .28)
-}
-
-@media (prefers-color-scheme:dark) {
-    :root:not([data-theme="light"]) ::selection,
-    :root:not([data-theme="light"]) input::selection,
-    :root:not([data-theme="light"]) textarea::selection {
-        background: rgba(52, 214, 189, .3)
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --sel-text: #7ef0d8;
+        --sel-head: #8aa6ff;
+        --sel-link: #7fd6ff;
+        --sel-field: #8ff5de
     }
 }
 
-:root[data-theme="dark"] ::selection,
-:root[data-theme="dark"] input::selection,
-:root[data-theme="dark"] textarea::selection {
-    background: rgba(52, 214, 189, .3)
+:root[data-theme="dark"] {
+    --sel-text: #7ef0d8;
+    --sel-head: #8aa6ff;
+    --sel-link: #7fd6ff;
+    --sel-field: #8ff5de
 }
 
-:root[data-theme="light"] ::selection,
-:root[data-theme="light"] input::selection,
-:root[data-theme="light"] textarea::selection {
-    background: rgba(47, 166, 138, .28)
+:root[data-theme="light"] {
+    --sel-text: #278f79;
+    --sel-head: #6d28d9;
+    --sel-link: #3b6fb6;
+    --sel-field: #3b1d8f
+}
+
+::selection {
+    background-color: transparent;
+    color: var(--sel-text)
+}
+
+::-moz-selection {
+    background-color: transparent;
+    color: var(--sel-text)
+}
+
+h1::selection, h1 ::selection, h2::selection, h2 ::selection, h3::selection, h3 ::selection,
+h4::selection, h4 ::selection, .pg::selection, .pg ::selection,
+[class*="title"]::selection, [class*="title"] ::selection {
+    color: var(--sel-head)
+}
+
+a::selection, a ::selection, button::selection, label::selection, label ::selection {
+    color: var(--sel-link)
+}
+
+input::selection, textarea::selection {
+    background-color: transparent;
+    color: var(--sel-field)
 }
