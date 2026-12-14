@@ -4827,6 +4827,7 @@
                 };
                 const ytEv = e => {
                     if (e.data === 1) {
+                        ytP.setVolume(100);
                         ytLow();
                         ytMetaFill();
                         onSoundPlay({ pause: ytStop })
@@ -4857,7 +4858,7 @@
                                 events: {
                                     onReady: () => {
                                         ytOn = true;
-                                        ytP.setVolume(D.vol);
+                                        ytP.setVolume(100);
                                         ytLow();
                                         ok()
                                     },
@@ -4892,6 +4893,7 @@
                     if (cur !== 'yt') return;
                     if (x.id) ytP.loadVideoById(x.id);
                     else ytP.loadPlaylist({ listType: 'playlist', list: x.list, index: 0 });
+                    ytP.setVolume(100);
                     ytLow()
                 };
                 function ytStop() {
@@ -5337,21 +5339,8 @@
                     const b = e.target.closest('[data-s]');
                     if (b) setSt(b.dataset.s)
                 };
-                const volUI = () => {
-                    $('#fxVol').style.setProperty('--p', D.vol + '%');
-                    $('#fxVv').textContent = D.vol + '%'
-                };
-                $('#fxVol').value = D.vol;
-                volUI();
-                $('#fxVol').oninput = e => {
-                    D.vol = +e.target.value;
-                    save2();
-                    volUI();
-                    if (MG) MG.gain.value = D.vol / 100 * .9;
-                    if (aud) aud.volume = D.vol / 100;
-                    if (sa) sa.volume = D.vol / 100;
-                    if (ytOn) ytP.setVolume(D.vol)
-                };
+                // No volume slider any more: the phone's own buttons control the loudness, so everything plays at full
+                D.vol = 100;
                 $('#fxMb').onclick = () => {
                     const m = $('#fxMusic');
                     m.hidden = !m.hidden;

@@ -7349,7 +7349,6 @@
         .fx-mi svg,
         .fx-x svg,
         .fx-st svg,
-        .fx-vol svg,
         .fx-np svg,
         .fx-add svg,
         .fx-menu .fx-del svg {
@@ -7560,67 +7559,6 @@
             line-height: 1.5;
             opacity: .6;
             text-align: center
-        }
-
-        .fx-vol {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 14px;
-            border-radius: 18px;
-            font-size: 12px;
-            background: rgba(255, 255, 255, .06);
-            border: 1px solid rgba(255, 255, 255, .08)
-        }
-
-        .fx-vol svg {
-            width: 19px;
-            height: 19px;
-            opacity: .85
-        }
-
-        .fx-vol input {
-            -webkit-appearance: none;
-            appearance: none;
-            flex: 1;
-            min-width: 0;
-            height: 6px;
-            margin: 0;
-            border-radius: 99px;
-            cursor: pointer;
-            outline: none;
-            background: linear-gradient(90deg, #7ef0d8 var(--p, 60%), rgba(255, 255, 255, .2) var(--p, 60%))
-        }
-
-        [dir=rtl] .fx-vol input {
-            background: linear-gradient(270deg, #7ef0d8 var(--p, 60%), rgba(255, 255, 255, .2) var(--p, 60%))
-        }
-
-        .fx-vol input::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 0;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .5)
-        }
-
-        .fx-vol input::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 0;
-            background: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .5)
-        }
-
-        .fx-vol output {
-            min-width: 38px;
-            text-align: end;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            opacity: .85
         }
 
         .fx-np {
