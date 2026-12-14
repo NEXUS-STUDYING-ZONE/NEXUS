@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Settings page: open sections, no cards.
+   - A sticky section list on the start side (a row of pills on narrow screens) that follows the scroll.
+   - Sections are separated by a hairline with a short accent tab; each has its own accent (--c).
+   - Rows are flat: label on the start side, control on the end side, hairline between rows.
+   ========================================================================== */
+
+#v-settings {
+    --st-ink: var(--text);
+    --st-line: color-mix(in srgb, var(--line) 85%, transparent)
+}
+
+#v-settings .set-wrap {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    max-width: 1080px;
+    margin-top: 26px
+}
+
+#v-settings .set-body { max-width: 760px; min-width: 0 }
+
+/* ---------- Accent per section (also used by the matching list item) ---------- */
+#v-settings .set-c1 { --c: #2fb7a0 }
+#v-settings .set-c2 { --c: #4f8fe8 }
+#v-settings .set-c3 { --c: #f08a3c }
+#v-settings .set-c5 { --c: #8b6be0 }
+#v-settings .set-c4 { --c: #e0607e }
+#v-settings .set-c6 { --c: #14a8c9 }
+
+/* accent used for text: darker on light backgrounds, lighter on dark ones */
+#v-settings { --ct-mix: #000; --ct-pct: 74% }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #v-settings { --ct-mix: #fff; --ct-pct: 72% }
+}
+:root[data-theme="dark"] #v-settings { --ct-mix: #fff; --ct-pct: 72% }
+#v-settings .set-sec, #v-settings .set-nav button { --ct: color-mix(in srgb, var(--c) var(--ct-pct), var(--ct-mix)) }
+
+/* ---------- Section list ---------- */
+#v-settings .set-nav {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+#v-settings .set-nav button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: start;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+#v-settings .set-nav button::before {
+    content: "";
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--c);
+    transform: scaleY(0);
+    transition: transform .25s cubic-bezier(.3, 1.4, .5, 1)
+}
+
+#v-settings .set-nav svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+#v-settings .set-nav button.on {
+    color: var(--ct);
+    background: color-mix(in srgb, var(--c) 13%, transparent)
+}
+
+#v-settings .set-nav button.on::before { transform: scaleY(1) }
+
+@media (hover: hover) {
+    #v-settings .set-nav button:hover { color: var(--ct); background: color-mix(in srgb, var(--c) 8%, transparent) }
+}
+
+#v-settings .set-nav button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px }
+
+/* ---------- Section ---------- */
+#v-settings .set-sec {
+    position: relative;
+    padding: 34px 0 10px;
+    scroll-margin-top: 92px
+}
+
+#v-settings .set-sec:first-child { padding-top: 4px }
+
+#v-settings .set-sec + .set-sec { border-top: 1px solid var(--st-line); margin-top: 18px }
+
+#v-settings .set-sec + .set-sec::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    inset-inline-start: 0;
+    width: 64px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--c)
+}
+
+#v-settings .set-hd {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+    padding: 0;
+    border: 0;
+    background: none
+}
+
+#v-settings .set-hd > div { min-width: 0 }
+
+#v-settings .set-hd h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0
+}
+
+#v-settings .set-hd p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted)
+}
+
+#v-settings .set-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: var(--ct);
+    background: color-mix(in srgb, var(--c) 15%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 30%, transparent);
+    transition: transform .35s cubic-bezier(.3, 1.6, .5, 1)
+}
+
+#v-settings .set-ic svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+@media (hover: hover) {
+    #v-settings .set-sec:hover .set-ic { transform: rotate(-8deg) scale(1.08) }
+}
+
+/* ---------- Rows ---------- */
+#v-settings .set-sec .fld {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    min-height: 64px;
+    margin-inline: -14px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 700;
+    transition: background .2s
+}
+
+#v-settings .set-sec .fld + .fld::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 14px;
+    height: 1px;
+    background: var(--st-line)
+}
+
+#v-settings .set-sec .fld > span:first-child {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0
+}
+
+@media (hover: hover) {
+    #v-settings .set-sec .fld:hover { background: color-mix(in srgb, var(--c) 6%, transparent) }
+}
+
+#v-settings .set-sec .fld:focus-within { background: color-mix(in srgb, var(--c) 8%, transparent) }
+
+/* label above a full-width control */
+#v-settings .set-sec .fld-stack {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px
+}
+
+#v-settings .fld-ctl { display: block; width: 100% }
+
+/* ---------- Controls ---------- */
+#v-settings .set-sec input:not([type="range"]):not([type="file"]),
+#v-settings .set-sec select {
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: var(--bg2);
+    color: var(--text);
+    font-weight: 700;
+    transition: border-color .2s, box-shadow .2s, background-color .2s
+}
+
+#v-settings .set-sec .fld-ctl input { width: 100% }
+
+#v-settings .set-sec select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 160px;
+    cursor: pointer;
+    padding-inline-end: 38px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat
+}
+
+[dir=rtl] #v-settings .set-sec select { background-position: 14px 50%, 20px 50% }
+
+@media (hover: hover) {
+    #v-settings .set-sec input:not([type="range"]):not([type="file"]):hover,
+    #v-settings .set-sec select:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)) }
+}
+
+#v-settings .set-sec input:not([type="range"]):not([type="file"]):focus,
+#v-settings .set-sec select:focus {
+    outline: 0;
+    border-color: var(--c);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent)
+}
+
+/* avatar + buttons */
+#v-settings .av-ctl {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+#v-settings .av-ctl .av {
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 0 0 3px var(--bg, var(--card)), 0 0 0 5px var(--c), 0 10px 22px color-mix(in srgb, var(--c) 30%, transparent)
+}
+
+#v-settings .av-ctl .btn { cursor: pointer; min-height: 40px }
+
+/* switch (sound) takes the section accent */
+#v-settings .set-sec .sw { width: 52px; height: 30px }
+#v-settings .set-sec .sw::after { top: 3px; width: 24px; height: 24px }
+#v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(22px) }
+[dir=rtl] #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(-22px) }
+
+#v-settings .set-sec .sw[aria-checked=true] {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c));
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent), 0 4px 14px color-mix(in srgb, var(--c) 45%, transparent)
+}
+
+#v-settings .set-sec .sw:focus-visible { outline: 2px solid var(--c); outline-offset: 3px }
+
+/* volume: filled track + readout */
+#v-settings .vol-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 200px;
+    max-width: 320px;
+    min-width: 0
+}
+
+#v-settings .set-sec input[type="range"] {
+    --v: 60%;
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer
+}
+
+#v-settings .set-sec input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, #fff) 0, var(--c) var(--v), color-mix(in srgb, var(--c) 18%, var(--line)) var(--v));
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .16)
+}
+
+#v-settings .set-sec input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--c) 18%, var(--line))
+}
+
+#v-settings .set-sec input[type="range"]::-moz-range-progress {
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, #fff), var(--c))
+}
+
+#v-settings .set-sec input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -7px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 45%, rgba(0, 0, 0, .3));
+    transition: transform .2s, box-shadow .2s
+}
+
+#v-settings .set-sec input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 45%, rgba(0, 0, 0, .3))
+}
+
+@media (hover: hover) {
+    #v-settings .set-sec input[type="range"]:hover::-webkit-slider-thumb {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent), 0 3px 10px rgba(0, 0, 0, .3)
+    }
+}
+
+#v-settings .set-sec input[type="range"]:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 8px }
+
+#v-settings #volOut {
+    flex: none;
+    min-width: 52px;
+    padding: 5px 0;
+    border-radius: 99px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ct);
+    background: color-mix(in srgb, var(--c) 14%, transparent)
+}
+
+/* offline section: progress bar and status line */
+#v-settings #nxOffline progress {
+    height: 8px;
+    border: 0;
+    border-radius: 99px;
+    overflow: hidden;
+    accent-color: var(--c)
+}
+
+#v-settings #nxOffline #nxOfflineW { margin: 6px 0 0 !important; padding: 0 0 4px }
+#v-settings #nxOffline #nxOfflineM { margin: 4px 0 8px; min-height: 0; font-size: 13px; font-weight: 600; color: var(--muted) }
+#v-settings #nxOffline #nxOfflineM:empty { display: none }
+
+/* volume is dimmed while sound effects are off */
+#v-settings .set-c3:has(#sndSw[aria-checked="false"]) .fld-vol { opacity: .5 }
+
+/* reset */
+#v-settings #reset {
+    min-height: 44px;
+    padding-inline: 22px;
+    color: var(--ct);
+    border-color: color-mix(in srgb, var(--c) 45%, transparent);
+    background: color-mix(in srgb, var(--c) 8%, transparent)
+}
+
+#v-settings #reset:hover { background: var(--c); color: #fff; border-color: var(--c) }
+
+/* ---------- Entrance ---------- */
+@keyframes setUp {
+    from { opacity: 0; transform: translateY(14px) }
+    to { opacity: 1; transform: none }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #v-settings.on .set-sec { animation: setUp .5s cubic-bezier(.2, .8, .2, 1) backwards }
+    #v-settings.on .set-c2 { animation-delay: .06s }
+    #v-settings.on .set-c3 { animation-delay: .12s }
+    #v-settings.on .set-c5 { animation-delay: .18s }
+    #v-settings.on .set-c6 { animation-delay: .22s }
+    #v-settings.on .set-c4 { animation-delay: .26s }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #v-settings .set-ic, #v-settings .set-sec .fld, #v-settings .set-nav button, #v-settings .set-nav button::before { transition: none }
+}
+
+/* ---------- Narrow screens, phones and the installed app ---------- */
+@media (max-width: 1100px) {
+    #v-settings .set-wrap { grid-template-columns: minmax(0, 1fr); gap: 20px }
+
+    /* the section list becomes a row of pills */
+    #v-settings .set-nav {
+        position: static;
+        flex-direction: row;
+        gap: 8px;
+        margin-inline: -4px;
+        padding: 2px 4px 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch
+    }
+
+    #v-settings .set-nav::-webkit-scrollbar { display: none }
+
+    #v-settings .set-nav button {
+        flex: none;
+        width: auto;
+        padding: 9px 16px 9px 12px;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: var(--card)
+    }
+
+    #v-settings .set-nav button::before { display: none }
+    #v-settings .set-nav svg { width: 18px; height: 18px }
+
+    #v-settings .set-nav button.on {
+        border-color: color-mix(in srgb, var(--c) 55%, transparent);
+        background: color-mix(in srgb, var(--c) 16%, var(--card))
+    }
+}
+
+@media (max-width: 640px) {
+    #v-settings .set-sec { padding-top: 28px }
+    #v-settings .set-hd h3 { font-size: 18px }
+    #v-settings .set-ic { width: 42px; height: 42px }
+    #v-settings .set-sec .fld { margin-inline: -6px; padding: 12px 6px }
+    #v-settings .set-sec .fld + .fld::before { inset-inline: 6px }
+    #v-settings .set-sec .fld-lang select { flex: 1 1 150px }
+    #v-settings .set-sec .fld-pic { flex-direction: column; align-items: stretch }
+    #v-settings .set-sec .fld-pic .av-ctl { justify-content: flex-start }
+    #v-settings .set-sec .fld-vol { flex-direction: column; align-items: stretch }
+    #v-settings .set-sec .fld-vol .vol-wrap { max-width: none; flex-basis: auto }
+    #v-settings .set-sec .fld-reset { flex-direction: column; align-items: stretch }
+    #v-settings .set-sec .fld-reset #reset { width: 100% }
+}
+
+/* touch screens: bigger targets */
+@media (pointer: coarse) {
+    #v-settings .set-sec .fld { min-height: 68px }
+    #v-settings .set-sec input:not([type="range"]):not([type="file"]),
+    #v-settings .set-sec select { height: 50px }
+    #v-settings .av-ctl .btn, #v-settings #reset { min-height: 46px }
+    #v-settings .set-nav button { min-height: 44px }
+    #v-settings .set-sec .sw { width: 56px; height: 32px }
+    #v-settings .set-sec .sw::after { width: 26px; height: 26px }
+    #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(24px) }
+    [dir=rtl] #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(-24px) }
+}
+
+/* installed app (standalone window): keep the last section clear of the home indicator */
+@media (display-mode: standalone) {
+    #v-settings { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px) }
+}

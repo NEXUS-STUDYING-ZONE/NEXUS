@@ -200,7 +200,6 @@ html[dir=rtl] .ch-send svg{transform:scaleX(-1)}
 .nxa-tg{color:var(--primary);font-weight:600;font-size:14px;min-height:44px}
 .nxa-skip{color:var(--muted);font-weight:600;font-size:14px;min-height:44px}
 .nxa-note{margin:0;text-align:center;color:var(--muted);font-size:12.5px}
-.set-c5{--c:#2fa68a;animation-delay:.24s}
 
 :root .ch .ch-search,:root .ch .ch-ps input{background:transparent;border:0;box-shadow:none;padding:0;color:var(--text)}
 :root .ch .ch-in textarea{background:var(--in);border:1px solid var(--line);color:var(--text)}

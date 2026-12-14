@@ -40,14 +40,15 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-800-latin-40a9e3a1.woff2">
     <link rel="stylesheet" href="assets/css/typefaces.css?v=17" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="assets/css/typefaces.css?v=17"></noscript>
-    <link rel="stylesheet" href="assets/css/nexus.css?v=43">
+    <link rel="stylesheet" href="assets/css/nexus.css?v=46">
     <link rel="stylesheet" href="assets/css/nexus-wordmark.css?v=2">
     <link rel="stylesheet" href="assets/css/timer-mini.css?v=17">
     <link rel="stylesheet" href="assets/css/timer-room.css?v=1">
     <script>(function(){var on=false;try{on=localStorage.getItem("nx.chat.on")==="1"}catch(e){}if(on)document.documentElement.classList.add("nx-chat-on");else if(location.hash.indexOf("#/chat")===0)location.replace("#/home")})();</script>
-    <link rel="stylesheet" href="assets/css/chat.css?v=5">
+    <link rel="stylesheet" href="assets/css/chat.css?v=6">
     <link rel="stylesheet" href="assets/css/auth.css?v=5">
-    <link rel="stylesheet" href="assets/css/nx-ui.css?v=1">
+    <link rel="stylesheet" href="assets/css/nx-ui.css?v=2">
+    <link rel="stylesheet" href="assets/css/settings.css?v=4">
     <link rel="stylesheet" href="assets/css/auth-uiverse.css?v=4">
     <script>
         (function () {
@@ -425,26 +426,29 @@
                 </div>
             </section>
             <section class="view" id="v-settings"><h1 class="pg" data-t>Settings</h1>
-                <div class="set-grid">
-                    <div class="card set-card set-c1">
+                <div class="set-wrap">
+                    <nav class="set-nav" id="setNav" aria-label="Settings sections"></nav>
+                    <div class="set-body">
+                    <div class="set-sec set-c1" id="set-profile">
                         <div class="set-hd"><span class="set-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><h3 data-t>Profile</h3><p data-t>How you appear in NEXUS</p></div></div>
-                        <div class="fld"><span data-t>Name</span><span class="fld" style="border:0;padding:0"><input id="nameIn" maxlength="24" aria-label="Name" data-ph="Student" placeholder="Student"></span></div>
-                        <div class="fld"><span data-t>Profile picture</span><span class="av-ctl"><span class="av" id="avPrev">S</span><label class="btn ghost" style="cursor:pointer"><span data-t>Upload photo</span><input id="avFile" type="file" accept="image/*" hidden></label><button class="btn ghost" id="avDel" type="button" hidden><span data-t>Remove</span></button></span></div>
+                        <div class="fld fld-stack"><span data-t>Name</span><span class="fld-ctl"><input id="nameIn" maxlength="24" aria-label="Name" data-ph="Student" placeholder="Student"></span></div>
+                        <div class="fld fld-pic"><span data-t>Profile picture</span><span class="av-ctl"><span class="av" id="avPrev">S</span><label class="btn ghost"><span data-t>Upload photo</span><input id="avFile" type="file" accept="image/*" hidden></label><button class="btn ghost" id="avDel" type="button" hidden><span data-t>Remove</span></button></span></div>
                     </div>
-                    <div class="card set-card set-c2">
+                    <div class="set-sec set-c2" id="set-prefs">
                         <div class="set-hd"><span class="set-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><div><h3 data-t>Preferences</h3><p data-t>Language and appearance</p></div></div>
-                        <div class="fld"><span data-t>Language</span><select id="langSel" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select></div>
+                        <div class="fld fld-lang"><span data-t>Language</span><select id="langSel" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select></div>
                         <div class="fld"><span data-t>Light Mode</span><button class="theme-btn sm" role="switch" id="themeSw2" type="button" aria-checked="true" aria-label="Dark mode" title="Dark mode"><svg class="i ic-moon"><use href="#i-moon"/></svg><svg class="i ic-sun"><use href="#i-sun"/></svg></button></div>
                     </div>
-                    <div class="card set-card set-c3">
+                    <div class="set-sec set-c3" id="set-sound">
                         <div class="set-hd"><span class="set-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><div><h3 data-t>Sound</h3><p data-t>Effects and volume</p></div></div>
                         <div class="fld"><span data-t>Sound effects</span><button class="sw" id="sndSw" role="switch" aria-checked="true" aria-label="Sound effects"></button></div>
-                        <div class="fld"><span data-t>Volume</span><input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume"></div>
+                        <div class="fld fld-vol"><span data-t>Volume</span><span class="vol-wrap"><input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume"><output id="volOut" for="vol">60%</output></span></div>
                     </div>
-                    <div class="card set-card set-c5" id="nxAccount"></div>
-                    <div class="card set-card set-c4">
+                    <div class="set-sec set-c5" id="nxAccount"></div>
+                    <div class="set-sec set-c4" id="set-reset">
                         <div class="set-hd"><span class="set-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4.5h4.5"/></svg></span><div><h3 data-t>Reset</h3><p data-t>Start over with default settings</p></div></div>
-                        <div class="fld"><span data-t>Reset settings</span><button class="btn ghost" id="reset"><span data-t>Reset</span></button></div>
+                        <div class="fld fld-reset"><span data-t>Reset settings</span><button class="btn ghost" id="reset"><span data-t>Reset</span></button></div>
+                    </div>
                     </div>
                 </div>
             </section>
@@ -487,11 +491,12 @@
       })();
     </script>
     <script src="assets/js/push-settings.js"></script>
+    <script src="assets/js/settings-ui.js?v=4" defer></script>
     <script src="assets/js/color-picker.js?v=2"></script>
     <script defer src="assets/js/board-host.js?v=3"></script>
     <script defer src="assets/js/nexus.js?v=38"></script>
     <script defer src="assets/js/timer-room.js?v=1"></script>
-    <script defer src="nexus-offline.js?v=1"></script>
+    <script defer src="nexus-offline.js?v=2"></script>
     <script defer src="assets/js/section-loader.js?v=19"></script>
     <script src="assets/js/chat-config.js"></script>
     <script defer src="assets/js/auth.js?v=19"></script>
