@@ -4814,8 +4814,20 @@
                     };
                     document.head.appendChild(s)
                 }));
+                // Only the sound is used, so ask the player for its lowest picture quality (a request: YouTube has the last word)
+                const ytQOrder = ['tiny', 'small', 'medium', 'large', 'hd720', 'hd1080', 'highres'];
+                const ytLow = () => {
+                    if (!ytOn || !ytP || !ytP.setPlaybackQuality) return;
+                    try {
+                        const lv = (ytP.getAvailableQualityLevels && ytP.getAvailableQualityLevels()) || [];
+                        let low = 'tiny';
+                        if (lv.length) low = lv.reduce((a, b) => (ytQOrder.indexOf(b) !== -1 && (ytQOrder.indexOf(a) === -1 || ytQOrder.indexOf(b) < ytQOrder.indexOf(a)) ? b : a));
+                        ytP.setPlaybackQuality(low)
+                    } catch (e) {}
+                };
                 const ytEv = e => {
                     if (e.data === 1) {
+                        ytLow();
                         ytMetaFill();
                         onSoundPlay({ pause: ytStop })
                     } else if (e.data === 2) {
@@ -4839,13 +4851,14 @@
                     ytRdy = new Promise(ok => {
                         const vars = { playsinline: 1, rel: 0, autoplay: 1, origin: location.origin },
                             o = {
-                                width: 200,
-                                height: 113,
+                                width: 120,
+                                height: 68,
                                 playerVars: vars,
                                 events: {
                                     onReady: () => {
                                         ytOn = true;
                                         ytP.setVolume(D.vol);
+                                        ytLow();
                                         ok()
                                     },
                                     onStateChange: ytEv,
@@ -4878,7 +4891,8 @@
                     await ytRdy;
                     if (cur !== 'yt') return;
                     if (x.id) ytP.loadVideoById(x.id);
-                    else ytP.loadPlaylist({ listType: 'playlist', list: x.list, index: 0 })
+                    else ytP.loadPlaylist({ listType: 'playlist', list: x.list, index: 0 });
+                    ytLow()
                 };
                 function ytStop() {
                     if (ytOn) try {

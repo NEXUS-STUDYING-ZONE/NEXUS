@@ -11460,8 +11460,8 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
 }
 
 .fx-yhide iframe {
-    width: 200px;
-    height: 113px
+    width: 120px;
+    height: 68px
 }
 
 .fx-yt {
@@ -11563,4 +11563,38 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     .fx-ylab {
         transition: none
     }
+}
+
+/* Selected text: soft site-accent wash, no shadow (light and dark themes) */
+::selection {
+    background: rgba(47, 166, 138, .28)
+}
+
+input::selection,
+textarea::selection {
+    background: rgba(47, 166, 138, .28)
+}
+
+::-moz-selection {
+    background: rgba(47, 166, 138, .28)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) ::selection,
+    :root:not([data-theme="light"]) input::selection,
+    :root:not([data-theme="light"]) textarea::selection {
+        background: rgba(52, 214, 189, .3)
+    }
+}
+
+:root[data-theme="dark"] ::selection,
+:root[data-theme="dark"] input::selection,
+:root[data-theme="dark"] textarea::selection {
+    background: rgba(52, 214, 189, .3)
+}
+
+:root[data-theme="light"] ::selection,
+:root[data-theme="light"] input::selection,
+:root[data-theme="light"] textarea::selection {
+    background: rgba(47, 166, 138, .28)
 }
