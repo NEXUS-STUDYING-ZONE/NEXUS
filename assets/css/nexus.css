@@ -11503,58 +11503,106 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     }
 }
 
-/* Selected text: no background box, site colours only; headings and form fields get their own site colours (light and dark themes) */
+/* Selected text: no background box. Each part of the site has its own selection colour and glow (the glow is the second colour), light and dark themes each have their own set. */
 :root {
-    --sel-text: #278f79;
-    --sel-head: #6d28d9;
-    --sel-link: #3b6fb6;
-    --sel-field: #3b1d8f
+    --sel-body: #1f7a66;       --sel-body-glow: #9fe3d2;
+    --sel-title: #6d28d9;      --sel-title-glow: #d8c4ff;
+    --sel-head: #a23b72;       --sel-head-glow: #f5b8d9;
+    --sel-link: #3b6fb6;       --sel-link-glow: #b9d6fb;
+    --sel-btn: #8a5a00;        --sel-btn-glow: #fde68a;
+    --sel-label: #0e7490;      --sel-label-glow: #a5f3fc;
+    --sel-card: #4d7c0f;       --sel-card-glow: #d9f99d;
+    --sel-field: #3b1d8f;      --sel-field-glow: #c4b5fd
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --sel-text: #7ef0d8;
-        --sel-head: #8aa6ff;
-        --sel-link: #7fd6ff;
-        --sel-field: #8ff5de
+        --sel-body: #7ef0d8;   --sel-body-glow: #1fbfa0;
+        --sel-title: #d0bcff;  --sel-title-glow: #8b5cf6;
+        --sel-head: #f9a8d4;   --sel-head-glow: #db2777;
+        --sel-link: #7fd6ff;   --sel-link-glow: #0ea5e9;
+        --sel-btn: #ffe566;    --sel-btn-glow: #facc15;
+        --sel-label: #67e8f9;  --sel-label-glow: #0891b2;
+        --sel-card: #bef264;   --sel-card-glow: #65a30d;
+        --sel-field: #8ff5de;  --sel-field-glow: #14b8a6
     }
 }
 
 :root[data-theme="dark"] {
-    --sel-text: #7ef0d8;
-    --sel-head: #8aa6ff;
-    --sel-link: #7fd6ff;
-    --sel-field: #8ff5de
+    --sel-body: #7ef0d8;   --sel-body-glow: #1fbfa0;
+    --sel-title: #d0bcff;  --sel-title-glow: #8b5cf6;
+    --sel-head: #f9a8d4;   --sel-head-glow: #db2777;
+    --sel-link: #7fd6ff;   --sel-link-glow: #0ea5e9;
+    --sel-btn: #ffe566;    --sel-btn-glow: #facc15;
+    --sel-label: #67e8f9;  --sel-label-glow: #0891b2;
+    --sel-card: #bef264;   --sel-card-glow: #65a30d;
+    --sel-field: #8ff5de;  --sel-field-glow: #14b8a6
 }
 
 :root[data-theme="light"] {
-    --sel-text: #278f79;
-    --sel-head: #6d28d9;
-    --sel-link: #3b6fb6;
-    --sel-field: #3b1d8f
+    --sel-body: #1f7a66;       --sel-body-glow: #9fe3d2;
+    --sel-title: #6d28d9;      --sel-title-glow: #d8c4ff;
+    --sel-head: #a23b72;       --sel-head-glow: #f5b8d9;
+    --sel-link: #3b6fb6;       --sel-link-glow: #b9d6fb;
+    --sel-btn: #8a5a00;        --sel-btn-glow: #fde68a;
+    --sel-label: #0e7490;      --sel-label-glow: #a5f3fc;
+    --sel-card: #4d7c0f;       --sel-card-glow: #d9f99d;
+    --sel-field: #3b1d8f;      --sel-field-glow: #c4b5fd
 }
 
+/* Default (body text and anything not listed below) */
 ::selection {
     background-color: transparent;
-    color: var(--sel-text)
+    color: var(--sel-body);
+    text-shadow: 0 0 10px var(--sel-body-glow)
 }
 
 ::-moz-selection {
     background-color: transparent;
-    color: var(--sel-text)
+    color: var(--sel-body);
+    text-shadow: 0 0 10px var(--sel-body-glow)
 }
 
-h1::selection, h1 ::selection, h2::selection, h2 ::selection, h3::selection, h3 ::selection,
-h4::selection, h4 ::selection, .pg::selection, .pg ::selection,
-[class*="title"]::selection, [class*="title"] ::selection {
-    color: var(--sel-head)
+/* Cards and list tiles (zero specificity, so headings and links inside a card keep their own colour) */
+:where([class*="card"], .skills li)::selection, :where([class*="card"], .skills li) ::selection {
+    color: var(--sel-card);
+    text-shadow: 0 0 10px var(--sel-card-glow)
 }
 
-a::selection, a ::selection, button::selection, label::selection, label ::selection {
-    color: var(--sel-link)
+/* Section headings */
+h2::selection, h2 ::selection, h3::selection, h3 ::selection, h4::selection, h4 ::selection {
+    color: var(--sel-head);
+    text-shadow: 0 0 10px var(--sel-head-glow)
 }
 
+/* Page titles */
+h1::selection, h1 ::selection, .pg::selection, .pg ::selection,
+:where([class*="title"])::selection, :where([class*="title"]) ::selection {
+    color: var(--sel-title);
+    text-shadow: 0 0 12px var(--sel-title-glow)
+}
+
+/* Labels and small caps tags */
+label::selection, label ::selection, .eyebrow::selection, .eyebrow ::selection {
+    color: var(--sel-label);
+    text-shadow: 0 0 10px var(--sel-label-glow)
+}
+
+/* Links */
+a::selection, a ::selection {
+    color: var(--sel-link);
+    text-shadow: 0 0 10px var(--sel-link-glow)
+}
+
+/* Buttons */
+button::selection, button ::selection, .btn::selection, .btn ::selection {
+    color: var(--sel-btn);
+    text-shadow: 0 0 10px var(--sel-btn-glow)
+}
+
+/* Search and form fields */
 input::selection, textarea::selection {
     background-color: transparent;
-    color: var(--sel-field)
+    color: var(--sel-field);
+    text-shadow: 0 0 8px var(--sel-field-glow)
 }
