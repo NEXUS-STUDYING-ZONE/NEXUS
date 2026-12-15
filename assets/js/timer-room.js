@@ -1,6 +1,3 @@
-/* NEXUS — shared focus timer room.
-   Host owns the state and broadcasts it over a Supabase Realtime channel (nx-timer-<3 digits>).
-   Guests mirror it. A guest's attempt to change anything becomes a request the host approves. */
 (function () {
   'use strict';
 
@@ -34,7 +31,6 @@
   }
   function signedIn() { var A = window.NXAuth; return !!(A && A.sb && A.session && A.session.user); }
 
-  /* ---------- transport ---------- */
 
   function newChannel(code, key) {
     var ch = sb().channel('nx-timer-' + code, { config: { broadcast: { self: false }, presence: { key: key } } });
@@ -69,7 +65,6 @@
   }
   function hostsOf(ch) { return members(ch).filter(function (m) { return m.role === 'host'; }); }
 
-  /* ---------- create / join / leave ---------- */
 
   async function create() {
     if (busy || R) return;
@@ -164,7 +159,6 @@
     ui();
   }
 
-  /* ---------- presence ---------- */
 
   function onPresence() {
     if (!R) return;
@@ -178,7 +172,6 @@
     ui();
   }
 
-  /* ---------- messages ---------- */
 
   function onMsg(ch, m) {
     if (!R || R.ch !== ch) return;
@@ -194,7 +187,6 @@
     }
   }
 
-  /* ---------- host: state broadcast ---------- */
 
   function snapshot() {
     var g = window.NXFocus.get();
@@ -228,7 +220,6 @@
     broadcastState(false);
   }
 
-  /* ---------- host: media sharing ---------- */
 
   async function upload(blob, ext, mime) {
     var path = R.code + '/' + R.key.slice(-6) + '-' + Date.now() + '.' + ext;
@@ -283,7 +274,6 @@
     if (R === rr) R.bgBusy = null;
   }
 
-  /* ---------- guest: apply state / clock ---------- */
 
   function onPong(m) {
     var n = Date.now(), rtt = n - m.c;
@@ -310,7 +300,6 @@
     ui();
   }
 
-  /* ---------- requests (guest -> host) ---------- */
 
   function describe(c) {
     var nm = { f: T('Focus', 'تركيز'), s: T('Short break', 'استراحة قصيرة'), l: T('Long break', 'استراحة طويلة') };
@@ -359,7 +348,6 @@
     else toast(T('The host declined your request', 'رفض المنشئ طلبك'));
   }
 
-  /* ---------- host: approve / decline ---------- */
 
   function onRequest(m) {
     var c = clean(m.c);
@@ -413,7 +401,6 @@
     }).join('');
   }
 
-  /* ---------- guest interception ---------- */
 
   function classify(t, type) {
     var el;
@@ -454,7 +441,6 @@
     if (e.type !== 'keydown') e.preventDefault();
   }
 
-  /* ---------- UI ---------- */
 
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19c.4-3.3 2.8-5.2 5.8-5.2s5.4 1.9 5.8 5.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.6 14c2.6.1 4.3 1.6 4.7 4.2"/></svg>';
   var XICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -559,7 +545,6 @@
     if (!R && keep && $('#fxrCode')) $('#fxrCode').value = keep;
   }
 
-  /* ---------- boot ---------- */
 
   function boot() {
     window.NXFocus = window.NXFocus || {};

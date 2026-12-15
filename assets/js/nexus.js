@@ -4814,7 +4814,6 @@
                     };
                     document.head.appendChild(s)
                 }));
-                // Only the sound is used, so ask the player for its lowest picture quality (a request: YouTube has the last word)
                 const ytQOrder = ['tiny', 'small', 'medium', 'large', 'hd720', 'hd1080', 'highres'];
                 const ytLow = () => {
                     if (!ytOn || !ytP || !ytP.setPlaybackQuality) return;
@@ -4919,8 +4918,6 @@
                     ytNow();
                     $('#fxYhd').hidden = !ytQ.length
                 }
-                // Now-playing card: picture of the song and a short name only (no video frame).
-                // The sound itself comes from the same player, which is kept out of sight.
                 const ytVidOf = x => x && (x.id || x.mv) || '';
                 const ytShort = t => {
                     const a = Array.from(String(t || '').replace(/\s+/g, ' ').trim());
@@ -4944,7 +4941,6 @@
                         delete im.dataset.src
                     }
                 }
-                // Links and playlists have no title or picture of their own: take them from the player once it plays
                 function ytMetaFill() {
                     if (!ytOn || !ytCur) return;
                     try {
@@ -5022,7 +5018,6 @@
                     ytNote('');
                     ytGo()
                 };
-                // Floating "Search" label: lifted when the box has text (CSS also lifts it on focus)
                 const ytQf = () => $('#fxYq').classList.toggle('has-v', !!$('#fxYq').value);
                 $('#fxYq').addEventListener('input', ytQf);
                 $('#fxYq').addEventListener('search', ytQf);
@@ -5339,7 +5334,6 @@
                     const b = e.target.closest('[data-s]');
                     if (b) setSt(b.dataset.s)
                 };
-                // No volume slider any more: the phone's own buttons control the loudness, so everything plays at full
                 D.vol = 100;
                 $('#fxMb').onclick = () => {
                     const m = $('#fxMusic');

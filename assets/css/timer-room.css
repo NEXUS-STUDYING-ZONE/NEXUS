@@ -1,4 +1,3 @@
-/* Shared focus timer session */
 .fxr-chip {
   position: absolute;
   inset-block-start: 78px;
@@ -304,7 +303,6 @@
   background: linear-gradient(135deg, #7ef0d8, #9aa8ff)
 }
 
-/* guests cannot use the host's local-only options */
 .fx-room-guest #fxSt [data-s="mine"],
 .fx-room-guest #fxMine,
 .fx-room-guest .fx-menu .fx-row,

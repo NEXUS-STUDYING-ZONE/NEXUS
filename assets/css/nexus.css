@@ -11304,14 +11304,10 @@ html[data-theme=dark] .nx-lang-toggle{background:linear-gradient(135deg,rgba(33,
 html.nx-gate body>#nxLanguageToggle{visibility:visible}
 @media(max-width:480px){.nx-lang-toggle{top:calc(10px + env(safe-area-inset-top,0px));right:auto;left:auto;inset-inline-end:calc(10px + env(safe-area-inset-right,0px));min-height:38px;padding:0 11px;gap:7px;font-size:12px}}
 
-/* Sound panel, YouTube tab: the header, sound buttons, search box and now-playing card stay in place;
-   only the results list scrolls, in its own area below them. */
-/* Other sound tabs keep the panel's normal scrolling; the YouTube tab fits its list inside the panel */
 .fx-music:has(#fxYt:not([hidden])) {
     overflow: hidden
 }
 
-/* While the YouTube tab is open, the sound buttons take less height so the results list has room */
 .fx-music:has(#fxYt:not([hidden])) .fx-hint {
     display: none
 }
@@ -11347,8 +11343,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     }
 }
 
-/* Now-playing card: picture of the song and a short name only. The sound comes from the
-   YouTube player, which stays out of sight (see .fx-yhide), so no video frame is shown. */
 .fx-yw {
     gap: 8px
 }
@@ -11386,7 +11380,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     word-break: normal
 }
 
-/* The player keeps running but is not shown: clipped to a zero-size box */
 .fx-yhide {
     position: absolute;
     width: 1px;
@@ -11422,7 +11415,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     padding: 2px 4px 6px 2px
 }
 
-/* Search box: one palette with the panel (no solid inner box, no default clear icon colour) */
 .fx-yq input,
 :root[data-theme="dark"] .fx-yq input {
     background: transparent;
@@ -11430,7 +11422,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     color: #eef1ff
 }
 
-/* Clear (x) icon: the visible circle stays 16px, but the tappable area is 40px */
 .fx-yq input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -11445,8 +11436,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     cursor: pointer
 }
 
-/* Search box label: the "Search" placeholder sits in the box, and moves up to a small label
-   above the text when the box is tapped or has text. The input is 16px so iPhones do not zoom. */
 .fx-yq .fx-yb {
     position: relative;
     flex: 1 1 auto;
@@ -11503,7 +11492,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     }
 }
 
-/* Selected text: no background box. Each part of the site has its own selection colour and glow (the glow is the second colour), light and dark themes each have their own set. */
 :root {
     --sel-body: #1f7a66;       --sel-body-glow: #9fe3d2;
     --sel-title: #6d28d9;      --sel-title-glow: #d8c4ff;
@@ -11550,7 +11538,6 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     --sel-field: #3b1d8f;      --sel-field-glow: #c4b5fd
 }
 
-/* Default (body text and anything not listed below) */
 ::selection {
     background-color: transparent;
     color: var(--sel-body);
@@ -11563,44 +11550,37 @@ html.nx-gate body>#nxLanguageToggle{visibility:visible}
     text-shadow: 0 0 10px var(--sel-body-glow)
 }
 
-/* Cards and list tiles (zero specificity, so headings and links inside a card keep their own colour) */
 :where([class*="card"], .skills li)::selection, :where([class*="card"], .skills li) ::selection {
     color: var(--sel-card);
     text-shadow: 0 0 10px var(--sel-card-glow)
 }
 
-/* Section headings */
 h2::selection, h2 ::selection, h3::selection, h3 ::selection, h4::selection, h4 ::selection {
     color: var(--sel-head);
     text-shadow: 0 0 10px var(--sel-head-glow)
 }
 
-/* Page titles */
 h1::selection, h1 ::selection, .pg::selection, .pg ::selection,
 :where([class*="title"])::selection, :where([class*="title"]) ::selection {
     color: var(--sel-title);
     text-shadow: 0 0 12px var(--sel-title-glow)
 }
 
-/* Labels and small caps tags */
 label::selection, label ::selection, .eyebrow::selection, .eyebrow ::selection {
     color: var(--sel-label);
     text-shadow: 0 0 10px var(--sel-label-glow)
 }
 
-/* Links */
 a::selection, a ::selection {
     color: var(--sel-link);
     text-shadow: 0 0 10px var(--sel-link-glow)
 }
 
-/* Buttons */
 button::selection, button ::selection, .btn::selection, .btn ::selection {
     color: var(--sel-btn);
     text-shadow: 0 0 10px var(--sel-btn-glow)
 }
 
-/* Search and form fields */
 input::selection, textarea::selection {
     background-color: transparent;
     color: var(--sel-field);
