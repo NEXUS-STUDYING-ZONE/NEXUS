@@ -1,11 +1,3 @@
-/* =========================================================
-   NEXUS UI layer — buttons, cards, switches, settings
-   UIverse-style idioms (MIT-licensed community patterns):
-   shimmer buttons, glow switches, spotlight cards, tiles.
-   Loaded after nexus.css. It only restyles what exists, never
-   changes sizes or layout, and takes every colour from the
-   site's own theme variables, so light and dark both work.
-   ========================================================= */
 
 .btn{position:relative;overflow:hidden;isolation:isolate;font-weight:700;letter-spacing:.01em;cursor:pointer;
   background:linear-gradient(135deg,color-mix(in srgb,var(--btn) 84%,#fff) 0%,var(--btn) 52%,color-mix(in srgb,var(--btn) 80%,#000) 100%);

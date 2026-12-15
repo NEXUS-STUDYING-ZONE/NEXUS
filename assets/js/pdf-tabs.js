@@ -94,7 +94,6 @@
       current = t;
     }
 
-    /* the library asks here first: an open tab already holds its parsed document, so no re-read or re-parse is needed */
     window.NXTABS = {
       get: function (id) {
         var t = find(String(id));
@@ -102,7 +101,6 @@
       }
     };
 
-    /* ---------- wrap the viewer API ---------- */
     NX.mountPdf = function (h, o) {
       if (o && o.doc && o.fileId != null) register(o);
       var t = current;
@@ -110,7 +108,6 @@
       if (p && p.then) p.then(function () { ensureSoon(); restoreZoom(t); }, function () {});
       return p;
     };
-    /* closing the current view for real (also used when the open tab itself is closed) */
     function closeNow() {
       var z = NX.zoom ? NX.zoom() : 0;
       var p = origClose.call(NX);
@@ -121,9 +118,6 @@
       if (current && z > 0) current.z = z;
       return p;
     }
-    /* while switching tabs the library closes the old view first; keep it on screen instead,
-       so the toolbar and tab strip never disappear. Only the page position is saved here.
-       The new document swaps in when it is ready. */
     NX.closePdf = function () {
       if (bypass && NX.active()) {
         var pg = NX.getPage ? NX.getPage() : 0;
@@ -141,7 +135,6 @@
       }, 120);
     }
 
-    /* ---------- CSS ---------- */
     var CSS = [
       '#nexa-pdf-reader .gn .nxt-strip{flex:none;display:flex;align-items:flex-end;gap:3px;padding:6px 10px 0;box-sizing:border-box;min-height:40px;background:var(--bg);border-bottom:1px solid var(--bd);overflow-x:auto;scrollbar-width:none}',
       '#nexa-pdf-reader .gn .nxt-strip::-webkit-scrollbar{display:none}',
@@ -179,7 +172,6 @@
     rz.setAttribute('aria-hidden', 'true');
     reader.appendChild(rz);
 
-    /* ---------- the tab strip (inside the viewer, right under the tools) ---------- */
     function inject() {
       var gn = reader.querySelector('.gn');
       var top = gn && gn.querySelector('.gn-top');
@@ -260,7 +252,6 @@
       if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) {} }
     }
 
-    /* ---------- switching / closing ---------- */
     function refit() {
       clearTimeout(fitT);
       fitT = setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 70);
@@ -272,7 +263,6 @@
       openInViewer(t.id);
     }
 
-    /* ask first: closing a tab only happens after the member confirms */
     function askClose(t) {
       var o = {
         title: L('Close this file?', 'تقفل الملف ده؟'),
@@ -335,7 +325,6 @@
       if (tabs.length) ensureSoon();
     }).observe(host, { childList: true });
 
-    /* ---------- opening more files from the strip ---------- */
     function libBooks() {
       var s = readJSON('nexa.site.v1') || {};
       return (s.books || []).filter(function (b) { return b && b.fn; });
@@ -404,7 +393,6 @@
       if (pop && pop.classList.contains('show') && !pop.contains(e.target)) closePop();
     });
 
-    /* ---------- floating window ---------- */
     function defGeom() {
       var w = Math.min(innerWidth - 16, 420);
       var h = Math.min(innerHeight - 120, 560);
