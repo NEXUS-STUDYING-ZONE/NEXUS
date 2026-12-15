@@ -10411,199 +10411,6 @@ body.side-collapsed #nav a.on::before {
     .hm-st b { font-size: 20px }
 }
 
-.set-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    align-items: start
-}
-
-.set-card {
-    --c: #2fb7a0;
-    position: relative;
-    overflow: hidden;
-    padding: 20px 22px 8px;
-    border: 1px solid var(--line);
-    transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s, border-color .3s
-}
-
-.set-card.set-c2 { --c: #4f8fe8 }
-.set-card.set-c3 { --c: #f08a3c }
-.set-card.set-c4 { --c: #e0607e }
-
-.set-card::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #fff))
-}
-
-.set-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--c) 40%, var(--line));
-    box-shadow: 0 16px 34px color-mix(in srgb, var(--c) 18%, transparent)
-}
-
-.set-hd {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line)
-}
-
-.set-hd h3 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 0
-}
-
-.set-hd p {
-    margin: 3px 0 0;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted)
-}
-
-.set-ic {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
-    color: #fff;
-    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #fff));
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--c) 36%, transparent)
-}
-
-.set-ic svg {
-    width: 23px;
-    height: 23px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round
-}
-
-.set-card .fld {
-    margin-inline: -10px;
-    padding: 14px 10px;
-    border-radius: 14px;
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    transition: background .2s
-}
-
-.set-card .fld .fld {
-    margin: 0;
-    padding: 0
-}
-
-.set-card .fld:hover {
-    background: color-mix(in srgb, var(--c) 7%, transparent)
-}
-
-.set-card .fld:last-child {
-    border-bottom: 0
-}
-
-.set-card .fld>span:first-child {
-    font-size: 14px;
-    letter-spacing: 0
-}
-
-.set-card select,
-.set-card input:not([type="range"]):not([type="file"]) {
-    border-radius: 14px;
-    transition: border-color .2s, box-shadow .2s
-}
-
-.set-card select:focus,
-.set-card input:focus {
-    outline: 0;
-    border-color: var(--c);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent)
-}
-
-.set-card .av-ctl {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end
-}
-
-.set-card .av-ctl .av {
-    width: 56px;
-    height: 56px;
-    box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--c), 0 10px 20px color-mix(in srgb, var(--c) 30%, transparent)
-}
-
-.set-card input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: min(220px, 100%);
-    height: 8px;
-    padding: 0;
-    border: 0;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--c) 22%, var(--line));
-    cursor: pointer
-}
-
-.set-card input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 4px solid #fff;
-    background: var(--c);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
-    transition: transform .2s
-}
-
-.set-card input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.18)
-}
-
-.set-card input[type="range"]::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 4px solid #fff;
-    background: var(--c);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, .28)
-}
-
-#reset {
-    color: #e0607e;
-    border-color: color-mix(in srgb, #e0607e 45%, transparent)
-}
-
-#reset:hover {
-    background: #e0607e;
-    color: #fff
-}
-
-@keyframes setUp {
-    from { opacity: 0; transform: translateY(14px) }
-    to { opacity: 1; transform: none }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    #v-settings.on .set-card { animation: setUp .5s cubic-bezier(.2, .8, .2, 1) backwards }
-    #v-settings.on .set-c2 { animation-delay: .06s }
-    #v-settings.on .set-c3 { animation-delay: .12s }
-    #v-settings.on .set-c4 { animation-delay: .18s }
-}
-
-@media (max-width: 900px) {
-    .set-grid { grid-template-columns: minmax(0, 1fr) }
-}
 
 
 .hm-st {
@@ -11585,4 +11392,125 @@ input::selection, textarea::selection {
     background-color: transparent;
     color: var(--sel-field);
     text-shadow: 0 0 8px var(--sel-field-glow)
+}
+
+/* ---- Selection colours: a hue per page and per card/section, a different colour for every kind of text inside it,
+   two tones for gradient words ----
+   --vh  base hue of a page (.view). --ch (optional) or the card's position in its row (--ci) gives every
+   card its own hue. --sh is the hue of the scope an element belongs to; every selection colour below is
+   generated from it in 40-degree steps (body, paragraph, title, heading, label, card text, link, button, field), so
+   every kind of text inside one card or section has its own clearly different colour.
+   Lightness and glow follow the theme. */
+:root {
+    --vh: 165;
+    --sel-para: var(--sel-body);  --sel-para-glow: var(--sel-body-glow);
+    --sel-s: 72%;  --sel-l: 30%;      /* text (light theme) */
+    --sel-gs: 95%; --sel-gl: 78%;     /* glow */
+    --sel-ds: 90%; --sel-dl: 52%      /* second tone of two-colour words */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --sel-s: 96%;  --sel-l: 78%;
+        --sel-gs: 88%; --sel-gl: 50%;
+        --sel-ds: 92%; --sel-dl: 62%
+    }
+}
+
+:root[data-theme="dark"] {
+    --sel-s: 96%;  --sel-l: 78%;
+    --sel-gs: 88%; --sel-gl: 50%;
+    --sel-ds: 92%; --sel-dl: 62%
+}
+
+/* Hue of the scope */
+.view { --sh: var(--vh) }
+
+:is([class*="card"], .fc, .hm-st, .book, .set-sec) { --sh: var(--ch, calc(var(--vh) + var(--ci, 0) * 47)) }
+
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+1) { --ci: 0 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+2) { --ci: 1 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+3) { --ci: 2 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+4) { --ci: 3 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+5) { --ci: 4 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+6) { --ci: 5 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+7) { --ci: 6 }
+:is([class*="card"], .fc, .hm-st, .book, .set-sec):nth-child(8n+8) { --ci: 7 }
+
+/* Colours generated from the scope hue */
+.view, :is([class*="card"], .fc, .hm-st, .book, .set-sec) {
+    --sel-body:  hsl(var(--sh) var(--sel-s) var(--sel-l));
+    --sel-para:  hsl(calc(var(--sh) + 40) var(--sel-s) var(--sel-l));
+    --sel-title: hsl(calc(var(--sh) + 80) var(--sel-s) var(--sel-l));
+    --sel-head:  hsl(calc(var(--sh) + 120) var(--sel-s) var(--sel-l));
+    --sel-label: hsl(calc(var(--sh) + 160) var(--sel-s) var(--sel-l));
+    --sel-card:  hsl(calc(var(--sh) + 200) var(--sel-s) var(--sel-l));
+    --sel-link:  hsl(calc(var(--sh) + 240) var(--sel-s) var(--sel-l));
+    --sel-btn:   hsl(calc(var(--sh) + 280) var(--sel-s) var(--sel-l));
+    --sel-field: hsl(calc(var(--sh) + 320) var(--sel-s) var(--sel-l));
+
+    --sel-body-glow:  hsl(var(--sh) var(--sel-gs) var(--sel-gl));
+    --sel-para-glow:  hsl(calc(var(--sh) + 40) var(--sel-gs) var(--sel-gl));
+    --sel-title-glow: hsl(calc(var(--sh) + 80) var(--sel-gs) var(--sel-gl));
+    --sel-head-glow:  hsl(calc(var(--sh) + 120) var(--sel-gs) var(--sel-gl));
+    --sel-label-glow: hsl(calc(var(--sh) + 160) var(--sel-gs) var(--sel-gl));
+    --sel-card-glow:  hsl(calc(var(--sh) + 200) var(--sel-gs) var(--sel-gl));
+    --sel-link-glow:  hsl(calc(var(--sh) + 240) var(--sel-gs) var(--sel-gl));
+    --sel-btn-glow:   hsl(calc(var(--sh) + 280) var(--sel-gs) var(--sel-gl));
+    --sel-field-glow: hsl(calc(var(--sh) + 320) var(--sel-gs) var(--sel-gl));
+
+    /* two-colour words: fill + outline */
+    --sel-duo-a: hsl(var(--sh) var(--sel-s) var(--sel-l));
+    --sel-duo-b: hsl(calc(var(--sh) + 150) var(--sel-ds) var(--sel-dl))
+}
+
+/* Per-card hues for the settings cards (match each card's icon colour) */
+.set-c1 { --ch: 170 }
+.set-c2 { --ch: 215 }
+.set-c3 { --ch: 27 }
+.set-c5 { --ch: 258 }
+.set-c4 { --ch: 347 }
+.set-c6 { --ch: 193 }
+
+/* Page hues */
+#v-home      { --vh: 165 }  /* teal */
+#v-library   { --vh: 28 }   /* amber */
+#v-calculator{ --vh: 215 }  /* blue */
+#v-tasks     { --vh: 138 }  /* green */
+#v-notes     { --vh: 52 }   /* yellow */
+#v-timetable { --vh: 325 }  /* pink */
+#v-focus     { --vh: 262 }  /* violet */
+#v-smartboard{ --vh: 190 }  /* cyan */
+#v-chat      { --vh: 292 }  /* magenta */
+#v-about     { --vh: 82 }   /* lime */
+#v-settings  { --vh: 355 }  /* coral */
+
+/* Words written with a colour gradient (their fill is transparent, so one selection colour would hide the
+   gradient): selected, they show two colours, a fill and an outline in a contrasting hue, plus a glow. */
+:is(.hero h1 em, .banner-copy .pg, .brand b, .welcome-brand span, .about-word, #nexa-opening .opening-word,
+    #fxT, #fxT *, .nx-bubble span, .fxr-code span, .nxa-wm)::selection,
+:is(.hero h1 em, .banner-copy .pg, .brand b, .welcome-brand span, .about-word, #nexa-opening .opening-word,
+    #fxT, .nx-bubble span, .fxr-code span, .nxa-wm) ::selection {
+    background-color: transparent;
+    color: var(--sel-duo-a);
+    -webkit-text-fill-color: var(--sel-duo-a);
+    -webkit-text-stroke: 1.2px var(--sel-duo-b);
+    text-shadow: 0 0 12px var(--sel-duo-b)
+}
+
+/* Paragraphs, list items and small print have their own colour; row labels share the label colour */
+:where(p, li, small, dd, figcaption)::selection, :where(p, li, small, dd, figcaption) ::selection {
+    color: var(--sel-para);
+    text-shadow: 0 0 10px var(--sel-para-glow)
+}
+
+.fld > span:first-child::selection, .fld > span:first-child ::selection {
+    color: var(--sel-label);
+    text-shadow: 0 0 10px var(--sel-label-glow)
+}
+
+/* Row descriptions under a row title: paragraph colour (the title keeps the label colour) */
+.fld > .fld-lbl small::selection, .fld > .fld-lbl small ::selection {
+    color: var(--sel-para);
+    text-shadow: 0 0 10px var(--sel-para-glow)
 }

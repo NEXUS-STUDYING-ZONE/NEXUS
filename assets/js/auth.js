@@ -78,15 +78,18 @@
     return isNetworkError(e) || status >= 500 || status === 429;
   }
   function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  var loadTries = 0;
   async function loadSupabase() {
     if (window.supabase && window.supabase.createClient) return;
+    // A failed script request can be remembered by the page, so a retry asks for the file again under a new address
+    var bust = loadTries++ ? 'nxr=' + Date.now() + '_' + loadTries : '';
     var urls = [
       'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js',
       'https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'
     ], last;
     for (var i = 0; i < urls.length; i++) {
       try {
-        await load(urls[i]);
+        await load(bust ? urls[i] + '?' + bust : urls[i]);
         if (window.supabase && window.supabase.createClient) return;
         throw new Error('supabase_global_missing');
       } catch (e) { last = e; }
@@ -757,6 +760,9 @@
   });
 
   addEventListener('online', function () {
+    // the "no connection" window is open: try again by itself as soon as the network is back
+    var rb = offlineGateOpen && document.getElementById('nxgRetry');
+    if (rb && !rb.disabled) { rb.click(); return; }
     if (offlineGateOpen || A.failed || (ss.get(GUEST_KEY) === '1' && !A.session)) A.reconnect();
   });
 

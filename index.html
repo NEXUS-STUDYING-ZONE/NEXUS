@@ -40,14 +40,16 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-800-latin-40a9e3a1.woff2">
     <link rel="stylesheet" href="assets/css/typefaces.css?v=17" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="assets/css/typefaces.css?v=17"></noscript>
-    <link rel="stylesheet" href="assets/css/nexus.css?v=42">
+    <link rel="stylesheet" href="assets/css/nexus.css?v=48">
     <link rel="stylesheet" href="assets/css/nexus-wordmark.css?v=2">
     <link rel="stylesheet" href="assets/css/timer-mini.css?v=17">
     <link rel="stylesheet" href="assets/css/timer-room.css?v=1">
     <script>(function(){var on=false;try{on=localStorage.getItem("nx.chat.on")==="1"}catch(e){}if(on)document.documentElement.classList.add("nx-chat-on");else if(location.hash.indexOf("#/chat")===0)location.replace("#/home")})();</script>
-    <link rel="stylesheet" href="assets/css/chat.css?v=5">
+    <link rel="stylesheet" href="assets/css/chat.css?v=6">
     <link rel="stylesheet" href="assets/css/auth.css?v=5">
-    <link rel="stylesheet" href="assets/css/nx-ui.css?v=1">
+    <link rel="stylesheet" href="assets/css/nx-ui.css?v=2">
+    <link rel="stylesheet" href="assets/css/settings.css?v=11">
+    <link rel="stylesheet" href="assets/css/timer-music.css?v=1">
     <link rel="stylesheet" href="assets/css/auth-uiverse.css?v=4">
     <script>
         (function () {
@@ -349,8 +351,9 @@
                             <div class="fx-yr" id="fxYr"></div>
                         </div>
                         <div id="fxMine" hidden>
-                            <div class="fx-np"><button type="button" id="fxPv" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13"/><path d="M19 5.8v12.4L9 12z" fill="currentColor"/></svg></button><button type="button" class="pp" id="fxPp" aria-label="Play / Pause"></button><button type="button" id="fxNx" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13"/><path d="M5 5.8v12.4L15 12z" fill="currentColor"/></svg></button><button type="button" id="fxRp" aria-label="Repeat" title="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/><path d="M11.2 10.2 12.6 9v6"/></svg></button><span id="fxNm"></span></div>
-                            <div class="fx-list" id="fxList"></div><label class="fx-add"><input type="file" id="fxFile" accept="audio/*" multiple hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t>Add songs</span></label>
+                            <div class="fx-np"><i class="fx-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></i><div class="fx-meta"><small data-t>Now playing</small><span id="fxNm"></span><em id="fxPos"></em></div><div class="fx-ctl"><button type="button" id="fxPv" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13"/><path d="M19 5.8v12.4L9 12z" fill="currentColor"/></svg></button><button type="button" class="pp" id="fxPp" aria-label="Play / Pause"></button><button type="button" id="fxNx" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13"/><path d="M5 5.8v12.4L15 12z" fill="currentColor"/></svg></button><button type="button" id="fxRp" aria-label="Repeat" title="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/><path d="M11.2 10.2 12.6 9v6"/></svg></button></div></div>
+                            <div class="fx-lh"><b data-t>My songs</b><span id="fxCnt">0</span></div>
+                            <div class="fx-list" id="fxList"></div><label class="fx-add"><input type="file" id="fxFile" accept="audio/*" multiple hidden><i class="fx-addi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span data-t>Add songs</span></label>
                         </div>
                     </div>
                 </div>
@@ -489,12 +492,12 @@
     <script src="assets/js/push-settings.js"></script>
     <script src="assets/js/color-picker.js?v=2"></script>
     <script defer src="assets/js/board-host.js?v=3"></script>
-    <script defer src="assets/js/nexus.js?v=38"></script>
+    <script defer src="assets/js/nexus.js?v=39"></script>
     <script defer src="assets/js/timer-room.js?v=1"></script>
-    <script defer src="nexus-offline.js?v=1"></script>
+    <script defer src="nexus-offline.js?v=2"></script>
     <script defer src="assets/js/section-loader.js?v=19"></script>
     <script src="assets/js/chat-config.js"></script>
-    <script defer src="assets/js/auth.js?v=19"></script>
+    <script defer src="assets/js/auth.js?v=20"></script>
     <script defer src="assets/js/chat.js?v=8"></script>
     <script defer src="assets/js/nexus-phrases.js?v=2"></script>
     <script defer src="assets/js/nexus-motivator.js?v=8"></script>
