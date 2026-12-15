@@ -224,11 +224,11 @@ if (typeof window === 'undefined') {
     };
 
     const build = () => {
-      const body = document.querySelector('#v-settings .set-body');
-      if (!body || document.getElementById('nxOffline')) return;
+      const grid = document.querySelector('#v-settings .set-grid');
+      if (!grid || document.getElementById('nxOffline')) return;
 
       const card = document.createElement('div');
-      card.className = 'set-sec set-c6';
+      card.className = 'card set-card';
       card.id = 'nxOffline';
       card.innerHTML =
         '<div class="set-hd"><span class="set-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span>' +
@@ -236,8 +236,7 @@ if (typeof window === 'undefined') {
         '<div class="fld"><span id="nxOfflineL"></span><button type="button" class="btn ghost" id="nxOfflineB"></button></div>' +
         '<div id="nxOfflineW" hidden style="margin:10px 0"><progress id="nxOfflineP" max="1" value="0" style="width:100%"></progress><span id="nxOfflinePct" style="font-size:.85em"></span></div>' +
         '<p id="nxOfflineM" aria-live="polite"></p>';
-      // before the Reset section, which stays last
-      body.insertBefore(card, document.getElementById('set-reset'));
+      grid.appendChild(card);
 
       const $ = id => card.querySelector('#' + id);
       const btn = $('nxOfflineB');
