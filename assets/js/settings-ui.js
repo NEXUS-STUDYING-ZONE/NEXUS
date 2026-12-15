@@ -160,3 +160,110 @@
   setTimeout(build, 400);
   setTimeout(build, 1500);
 })();
+
+/* Visual pickers. They only drive the page's original controls (#themeSw2 and #langSel, kept in the page,
+   hidden), so everything the app already does on a change still happens. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* ----- light / dark tiles ----- */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('#v-settings .tp'));
+  var sw = document.getElementById('themeSw2');
+
+  function theme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'dark' || t === 'light') return t;
+    return sw && sw.getAttribute('aria-checked') === 'true' ? 'dark' : 'light';
+  }
+
+  function syncTheme() {
+    var t = theme();
+    tiles.forEach(function (b) {
+      var on = b.getAttribute('data-theme') === t;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  tiles.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-theme') !== theme() && sw) sw.click();
+      setTimeout(syncTheme, 30);
+    });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, to = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') to = tiles[(i + 1) % tiles.length];
+      if (k === 'ArrowLeft' || k === 'ArrowUp') to = tiles[(i - 1 + tiles.length) % tiles.length];
+      if (to) { e.preventDefault(); to.focus(); to.click(); }
+    });
+  });
+
+  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  if (sw) new MutationObserver(syncTheme).observe(sw, { attributes: true, attributeFilter: ['aria-checked'] });
+  syncTheme();
+  setTimeout(syncTheme, 400);
+  setTimeout(syncTheme, 1500);
+
+  /* ----- language switch ----- */
+  var sel = document.getElementById('langSel');
+  var seg = document.getElementById('langSeg');
+
+  function buildSeg() {
+    if (!sel || !seg) return;
+    seg.innerHTML = '';
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('data-lang', o.value);
+      b.textContent = o.textContent;
+      b.addEventListener('click', function () {
+        if (sel.value === o.value) return;
+        sel.value = o.value;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        setTimeout(syncSeg, 30);
+      });
+      seg.appendChild(b);
+    });
+    syncSeg();
+  }
+
+  function syncSeg() {
+    if (!seg) return;
+    Array.prototype.forEach.call(seg.children, function (b) {
+      var on = b.getAttribute('data-lang') === sel.value;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  if (sel && seg) {
+    buildSeg();
+    sel.addEventListener('change', syncSeg);
+    new MutationObserver(syncSeg).observe(root, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    setTimeout(syncSeg, 400);
+    setTimeout(syncSeg, 1500);
+    seg.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(seg.children);
+      var i = items.indexOf(document.activeElement);
+      if (i < 0) return;
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var to = items[(i + d + items.length) % items.length];
+      to.focus();
+      to.click();
+    });
+  }
+
+  /* ----- photo: the camera badge and the picture itself open the file picker ----- */
+  var file = document.getElementById('avFile');
+  ['avCam', 'avPrev'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && file) {
+      el.addEventListener('click', function () { file.click(); });
+      if (id === 'avPrev') el.style.cursor = 'pointer';
+    }
+  });
+})();

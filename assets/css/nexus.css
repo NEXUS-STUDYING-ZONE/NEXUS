@@ -11528,3 +11528,9 @@ input::selection, textarea::selection {
     color: var(--sel-label);
     text-shadow: 0 0 10px var(--sel-label-glow)
 }
+
+/* Row descriptions under a row title: paragraph colour (the title keeps the label colour) */
+.fld > .fld-lbl small::selection, .fld > .fld-lbl small ::selection {
+    color: var(--sel-para);
+    text-shadow: 0 0 10px var(--sel-para-glow)
+}

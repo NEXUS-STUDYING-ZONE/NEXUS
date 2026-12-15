@@ -182,6 +182,19 @@
                 'Books, notes and settings are saved on this device only and are never uploaded. Clearing your browser data will remove them.': 'تُحفظ الكتب والملاحظات والإعدادات على هذا الجهاز فقط ولا تُرفع إلى أي مكان. مسح بيانات المتصفح سيحذفها.',
                 'Designed & developed by': 'تصميم وتطوير',
                 'Reset settings': 'إعادة ضبط الإعدادات',
+                'Your profile': 'ملفك الشخصي',
+                'Tap the name to edit it': 'اضغط على الاسم لتعديله',
+                'Change photo': 'تغيير الصورة',
+                'Appearance': 'المظهر',
+                'Light or dark, your choice': 'فاتح أو داكن، اختيارك',
+                'Light': 'فاتح',
+                'Dark': 'داكن',
+                'Choose the language of the app': 'اختر لغة التطبيق',
+                'Clicks, timers and alerts': 'النقرات والمؤقتات والتنبيهات',
+                'How loud sounds play': 'مدى علوّ الأصوات',
+                'Restore the original language, theme and sound': 'استعادة اللغة والمظهر والصوت الأصلية',
+                'My songs': 'أغنياتي',
+                'Remove song': 'حذف الأغنية',
                 'Settings reset': 'تمت إعادة ضبط الإعدادات',
                 'Cancel': 'إلغاء',
                 'Delete': 'حذف',
@@ -4673,8 +4686,15 @@
                 };
 
                 function renderList() {
-                    $('#fxList').innerHTML = pl.length ? pl.map((x, i) => `<div class="${cur==='mine'&&i===pi?'on':''}"><span data-i="${i}">${esc(x.name)}</span><i data-d="${x.id}" title="×">×</i></div>`).join('') : `<div>${tr('No songs yet. Add files from your device.')}</div>`;
-                    $('#fxNm').textContent = pl[pi] ? pl[pi].name : ''
+                    const L = $('#fxList'), eq = '<b class="fx-eq" aria-hidden="true"><u></u><u></u><u></u></b>';
+                    L.innerHTML = pl.length ? pl.map((x, i) => {
+                        const on = cur === 'mine' && i === pi;
+                        return `<div class="${on ? 'on' : ''}"><span class="fx-n" data-i="${i}" role="button" tabindex="0" aria-label="${esc(x.name)}"><em>${i + 1}</em>${eq}</span><span class="fx-t" data-i="${i}">${esc(x.name)}</span><button type="button" class="fx-rm" data-d="${x.id}" title="${tr('Remove song')}" aria-label="${tr('Remove song')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div>`
+                    }).join('') : `<p class="fx-empty"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></i>${tr('No songs yet. Add files from your device.')}</p>`;
+                    $('#fxNm').textContent = pl[pi] ? pl[pi].name : '—';
+                    $('#fxCnt').textContent = pl.length;
+                    $('#fxPos').textContent = pl.length ? (pi + 1) + ' / ' + pl.length : '';
+                    $('#fxMine').classList.toggle('empty', !pl.length)
                 }
 
                 function play(i) {
@@ -4711,6 +4731,10 @@
                     e.target.value = '';
                     await loadList();
                     if (cur === 'mine' && (!aud || aud.paused)) play(pi)
+                };
+                $('#fxList').onkeydown = e => {
+                    const s = e.target.closest('[data-i]');
+                    if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); play(+s.dataset.i) }
                 };
                 $('#fxList').onclick = async e => {
                     const s = e.target.closest('[data-i]'),
@@ -4763,6 +4787,7 @@
                 const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></svg>',
                     IC_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></svg>',
                     ppI = p => {
+                        $('#fxList') && $('#fxList').classList.toggle('paused', p);
                         $('#fxPp').innerHTML = p ? IC_PLAY : IC_PAUSE
                     };
                 ppI(true);

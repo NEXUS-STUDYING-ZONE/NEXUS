@@ -1,87 +1,93 @@
 /* ==========================================================================
-   Settings page: open sections, no cards.
-   - A sticky section list on the start side (a row of pills on narrow screens) that follows the scroll.
-   - Sections are separated by a hairline with a short accent tab; each has its own accent (--c).
-   - Rows are flat: label on the start side, control on the end side, hairline between rows.
+   Settings page
+   - A vivid profile banner (big avatar, editable name) instead of a plain form.
+   - A floating pill bar that follows the scroll and marks the section being read.
+   - Open sections (no cards): a gradient icon badge + title, rows with a coloured icon tile,
+     a title and a one-line description on the start side, the control on the end side.
+   - Visual pickers: light/dark preview tiles and a language switch (they drive the original
+     #themeSw2 and #langSel, which stay in the page, hidden).
+   Each section has its own accent (--c).
    ========================================================================== */
 
-#v-settings {
-    --st-ink: var(--text);
-    --st-line: color-mix(in srgb, var(--line) 85%, transparent)
+#v-settings .vh {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important
 }
 
-#v-settings .set-wrap {
-    display: grid;
-    grid-template-columns: 208px minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: start;
-    max-width: 1080px;
-    margin-top: 26px
-}
+#v-settings, #v-settings .set-wrap { min-width: 0 }
+#v-settings .set-wrap { width: 100%; max-width: 900px; margin: 22px auto 0 }
+#v-settings .set-body { min-width: 0 }
 
-#v-settings .set-body { max-width: 760px; min-width: 0 }
-
-/* ---------- Accent per section (also used by the matching list item) ---------- */
-#v-settings .set-c1 { --c: #2fb7a0 }
+/* ---------- Accents ---------- */
+#v-settings .set-c1 { --c: #17b8a3 }
 #v-settings .set-c2 { --c: #4f8fe8 }
 #v-settings .set-c3 { --c: #f08a3c }
 #v-settings .set-c5 { --c: #8b6be0 }
-#v-settings .set-c4 { --c: #e0607e }
 #v-settings .set-c6 { --c: #14a8c9 }
+#v-settings .set-c4 { --c: #e0607e }
 
-/* accent used for text: darker on light backgrounds, lighter on dark ones */
-#v-settings { --ct-mix: #000; --ct-pct: 74% }
+#v-settings { --ct-mix: #000; --ct-pct: 72%; --soft: 13% }
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) #v-settings { --ct-mix: #fff; --ct-pct: 72% }
+    :root:not([data-theme="light"]) #v-settings { --ct-mix: #fff; --ct-pct: 70%; --soft: 18% }
 }
-:root[data-theme="dark"] #v-settings { --ct-mix: #fff; --ct-pct: 72% }
+:root[data-theme="dark"] #v-settings { --ct-mix: #fff; --ct-pct: 70%; --soft: 18% }
+
 #v-settings .set-sec, #v-settings .set-nav button { --ct: color-mix(in srgb, var(--c) var(--ct-pct), var(--ct-mix)) }
 
-/* ---------- Section list ---------- */
+/* ---------- Pill bar ---------- */
 #v-settings .set-nav {
     position: sticky;
-    top: 96px;
+    top: 92px;
+    z-index: 6;
     display: flex;
-    flex-direction: column;
-    gap: 4px
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    gap: 4px;
+    margin: 0 auto 30px;
+    padding: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow: 0 10px 30px rgba(10, 20, 40, .12)
 }
 
+#v-settings .set-nav::-webkit-scrollbar { display: none }
+
 #v-settings .set-nav button {
-    position: relative;
+    flex: none;
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    padding: 11px 14px;
+    gap: 8px;
+    padding: 9px 16px 9px 13px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 99px;
     background: transparent;
     box-shadow: none;
     color: var(--muted);
     font: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
-    text-align: start;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background .2s, color .2s
-}
-
-#v-settings .set-nav button::before {
-    content: "";
-    position: absolute;
-    inset-block: 10px;
-    inset-inline-start: 0;
-    width: 3px;
-    border-radius: 3px;
-    background: var(--c);
-    transform: scaleY(0);
-    transition: transform .25s cubic-bezier(.3, 1.4, .5, 1)
+    transition: background .25s, color .25s, box-shadow .25s, transform .2s
 }
 
 #v-settings .set-nav svg {
-    flex: none;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -90,57 +96,217 @@
 }
 
 #v-settings .set-nav button.on {
-    color: var(--ct);
-    background: color-mix(in srgb, var(--c) 13%, transparent)
+    color: #fff;
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 62%, #6d5cff));
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 42%, transparent)
 }
 
-#v-settings .set-nav button.on::before { transform: scaleY(1) }
-
 @media (hover: hover) {
-    #v-settings .set-nav button:hover { color: var(--ct); background: color-mix(in srgb, var(--c) 8%, transparent) }
+    #v-settings .set-nav button:not(.on):hover { color: var(--ct); background: color-mix(in srgb, var(--c) 11%, transparent) }
 }
 
 #v-settings .set-nav button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px }
 
-/* ---------- Section ---------- */
-#v-settings .set-sec {
+/* ---------- Profile banner ---------- */
+#v-settings .set-hero {
     position: relative;
-    padding: 34px 0 10px;
-    scroll-margin-top: 92px
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px clamp(18px, 3vw, 30px);
+    padding: clamp(22px, 3.4vw, 34px);
+    margin-bottom: 14px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 32px;
+    color: #fff;
+    background: linear-gradient(120deg, #12b3a0 0%, #2f86e8 52%, #7d5bea 100%);
+    box-shadow: 0 24px 54px color-mix(in srgb, #3b82f6 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35);
+    scroll-margin-top: 150px;
+    /* selection colours that stay readable on the vivid banner, in both themes */
+    --sel-s: 96%; --sel-l: 90%; --sel-gs: 88%; --sel-gl: 30%
 }
 
-#v-settings .set-sec:first-child { padding-top: 4px }
+:root[data-theme="dark"] #v-settings .set-hero { background: linear-gradient(120deg, #0d8f80 0%, #2467c4 52%, #5d41bd 100%); box-shadow: 0 24px 54px rgba(20, 60, 160, .35), inset 0 1px 0 rgba(255, 255, 255, .18) }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) #v-settings .set-hero { background: linear-gradient(120deg, #0d8f80 0%, #2467c4 52%, #5d41bd 100%) }
+}
 
-#v-settings .set-sec + .set-sec { border-top: 1px solid var(--st-line); margin-top: 18px }
+#v-settings .set-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(420px 260px at 88% -10%, rgba(255, 255, 255, .34), transparent 70%),
+        radial-gradient(360px 240px at -4% 120%, rgba(255, 255, 255, .22), transparent 70%),
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .22) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+    -webkit-mask-image: linear-gradient(115deg, #000 30%, rgba(0, 0, 0, .35));
+    mask-image: linear-gradient(115deg, #000 30%, rgba(0, 0, 0, .35))
+}
 
-#v-settings .set-sec + .set-sec::before {
+#v-settings .set-hero::after {
     content: "";
     position: absolute;
-    top: -2px;
-    inset-inline-start: 0;
-    width: 64px;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--c)
+    z-index: -1;
+    inset-block-start: -90px;
+    inset-inline-end: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, .28);
+    pointer-events: none
 }
+
+#v-settings .set-av { position: relative; grid-row: 1 / span 2 }
+
+#v-settings .set-av .av {
+    width: clamp(84px, 12vw, 112px);
+    height: clamp(84px, 12vw, 112px);
+    font-size: clamp(34px, 5vw, 46px);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .92), 0 0 0 9px rgba(255, 255, 255, .22), 0 18px 34px rgba(0, 0, 0, .3)
+}
+
+#v-settings .av-cam {
+    position: absolute;
+    inset-inline-end: -4px;
+    inset-block-end: -2px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 3px solid rgba(255, 255, 255, .95);
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9a52, #ff5d8f);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.3, 1.6, .5, 1)
+}
+
+#v-settings .av-cam svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+#v-settings .av-cam:hover { transform: scale(1.12) rotate(-6deg) }
+#v-settings .av-cam:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+
+#v-settings .set-hero-txt { min-width: 0 }
+
+#v-settings .set-eye {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .85
+}
+
+#v-settings .set-hero .set-name {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none
+}
+
+#v-settings .set-hero .set-name input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    padding: 4px 0 6px;
+    border: 0;
+    border-bottom: 2px dashed rgba(255, 255, 255, .55);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    font-size: clamp(26px, 4.4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    transition: border-color .2s
+}
+
+#v-settings .set-hero .set-name input::placeholder { color: rgba(255, 255, 255, .6) }
+#v-settings .set-hero .set-name input:focus { outline: 0; border-bottom-style: solid; border-bottom-color: #fff; box-shadow: none }
+
+#v-settings .set-pen {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .85
+}
+
+#v-settings .set-hint { margin: 8px 0 0; font-size: 13px; font-weight: 600; opacity: .85 }
+
+#v-settings .set-hero-act { display: flex; flex-direction: column; gap: 8px; align-items: stretch }
+
+#v-settings .set-hero .btn {
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 99px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px)
+}
+
+#v-settings .set-hero .btn:hover { background: rgba(255, 255, 255, .3) }
+#v-settings .set-hero #avDel { background: rgba(0, 0, 0, .16); border-color: rgba(255, 255, 255, .3) }
+
+/* name row flash (when the person came from the top-bar name) */
+#v-settings .set-hero .set-name.nx-hl { border-radius: 16px }
+
+/* ---------- Sections ---------- */
+#v-settings .set-sec { position: relative; margin-top: 46px; scroll-margin-top: 150px }
+#v-settings .set-hero + .set-sec { margin-top: 34px }
 
 #v-settings .set-hd {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 8px;
+    margin: 0 0 6px;
     padding: 0;
     border: 0;
     background: none
 }
 
+#v-settings .set-hd::after {
+    content: "";
+    flex: 1;
+    min-width: 24px;
+    height: 2px;
+    margin-inline-start: 10px;
+    border-radius: 2px;
+    background: linear-gradient(to right, color-mix(in srgb, var(--c) 55%, transparent), transparent)
+}
+
+[dir=rtl] #v-settings .set-hd::after { background: linear-gradient(to left, color-mix(in srgb, var(--c) 55%, transparent), transparent) }
+
 #v-settings .set-hd > div { min-width: 0 }
 
 #v-settings .set-hd h3 {
     margin: 0;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 800;
-    letter-spacing: 0
+    letter-spacing: -.01em
 }
 
 #v-settings .set-hd p {
@@ -154,18 +320,18 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    color: var(--ct);
-    background: color-mix(in srgb, var(--c) 15%, transparent);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 30%, transparent);
+    width: 50px;
+    height: 50px;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 72%, #5b3df0));
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45);
     transition: transform .35s cubic-bezier(.3, 1.6, .5, 1)
 }
 
 #v-settings .set-ic svg {
-    width: 23px;
-    height: 23px;
+    width: 25px;
+    height: 25px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -174,7 +340,7 @@
 }
 
 @media (hover: hover) {
-    #v-settings .set-sec:hover .set-ic { transform: rotate(-8deg) scale(1.08) }
+    #v-settings .set-sec:hover > .set-hd .set-ic { transform: rotate(-9deg) scale(1.08) }
 }
 
 /* ---------- Rows ---------- */
@@ -184,12 +350,12 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    min-height: 64px;
+    gap: 12px 20px;
+    min-height: 74px;
     margin-inline: -14px;
-    padding: 12px 14px;
+    padding: 14px;
     border: 0;
-    border-radius: 16px;
+    border-radius: 20px;
     background: transparent;
     box-shadow: none;
     font-weight: 700;
@@ -202,13 +368,7 @@
     top: 0;
     inset-inline: 14px;
     height: 1px;
-    background: var(--st-line)
-}
-
-#v-settings .set-sec .fld > span:first-child {
-    font-size: 14.5px;
-    font-weight: 700;
-    letter-spacing: 0
+    background: color-mix(in srgb, var(--line) 85%, transparent)
 }
 
 @media (hover: hover) {
@@ -217,95 +377,175 @@
 
 #v-settings .set-sec .fld:focus-within { background: color-mix(in srgb, var(--c) 8%, transparent) }
 
-/* label above a full-width control */
-#v-settings .set-sec .fld-stack {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: 8px
-}
+#v-settings .set-sec .fld > span:first-child:not(.fld-lbl) { font-size: 14.5px; font-weight: 700 }
 
-#v-settings .fld-ctl { display: block; width: 100% }
-
-/* ---------- Controls ---------- */
-#v-settings .set-sec input:not([type="range"]):not([type="file"]),
-#v-settings .set-sec select {
-    height: 46px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background-color: var(--bg2);
-    color: var(--text);
-    font-weight: 700;
-    transition: border-color .2s, box-shadow .2s, background-color .2s
-}
-
-#v-settings .set-sec .fld-ctl input { width: 100% }
-
-#v-settings .set-sec select {
-    appearance: none;
-    -webkit-appearance: none;
-    min-width: 160px;
-    cursor: pointer;
-    padding-inline-end: 38px;
-    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
-    background-size: 6px 6px, 6px 6px;
-    background-repeat: no-repeat
-}
-
-[dir=rtl] #v-settings .set-sec select { background-position: 14px 50%, 20px 50% }
-
-@media (hover: hover) {
-    #v-settings .set-sec input:not([type="range"]):not([type="file"]):hover,
-    #v-settings .set-sec select:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)) }
-}
-
-#v-settings .set-sec input:not([type="range"]):not([type="file"]):focus,
-#v-settings .set-sec select:focus {
-    outline: 0;
-    border-color: var(--c);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent)
-}
-
-/* avatar + buttons */
-#v-settings .av-ctl {
+#v-settings .fld-lbl {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px
+    gap: 14px;
+    flex: 1 1 220px;
+    min-width: 0
 }
 
-#v-settings .av-ctl .av {
-    width: 64px;
-    height: 64px;
-    box-shadow: 0 0 0 3px var(--bg, var(--card)), 0 0 0 5px var(--c), 0 10px 22px color-mix(in srgb, var(--c) 30%, transparent)
+#v-settings .fld-lbl > span { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+#v-settings .fld-lbl b { font-size: 15.5px; font-weight: 800; letter-spacing: 0 }
+#v-settings .fld-lbl small { font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--muted) }
+
+#v-settings .fld-ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    font-style: normal;
+    color: var(--ct);
+    background: color-mix(in srgb, var(--c) var(--soft), transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent)
 }
 
-#v-settings .av-ctl .btn { cursor: pointer; min-height: 40px }
+#v-settings .fld-ico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
 
-/* switch (sound) takes the section accent */
-#v-settings .set-sec .sw { width: 52px; height: 30px }
-#v-settings .set-sec .sw::after { top: 3px; width: 24px; height: 24px }
-#v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(22px) }
-[dir=rtl] #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(-22px) }
+/* ---------- Light / dark tiles ---------- */
+#v-settings .theme-pick { display: flex; gap: 12px; flex: 0 1 auto }
+
+#v-settings .tp {
+    --pb: #f3f8fb; --ps: #dcebf0; --pc: #ffffff; --pl: #c9dde4; --pt: #1b2b3a;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 138px;
+    padding: 8px 8px 10px;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg2, transparent);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1), box-shadow .25s
+}
+
+#v-settings .tp-dark { --pb: #0c1624; --ps: #16263b; --pc: #1b2f48; --pl: #2c4562; --pt: #e8f0ff }
+
+#v-settings .tp-prev {
+    display: grid;
+    width: 100%;
+    min-height: 62px;
+    grid-template-columns: 26% 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    aspect-ratio: 16 / 10;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--pb);
+    box-shadow: inset 0 0 0 1px rgba(120, 140, 160, .22)
+}
+
+#v-settings .tp-prev i { display: block; border-radius: 6px; background: var(--ps) }
+#v-settings .tp-prev i:nth-child(1) { grid-row: 1 / 3 }
+#v-settings .tp-prev i:nth-child(2) { background: linear-gradient(120deg, #17b8a3, #4f8fe8) }
+#v-settings .tp-prev i:nth-child(3) { background: linear-gradient(var(--pc), var(--pc)) 0 0 / 100% 38% no-repeat, linear-gradient(var(--pl), var(--pl)) 0 100% / 62% 22% no-repeat; background-color: var(--ps) }
+
+#v-settings .tp-name { font-size: 13.5px; font-weight: 800; text-align: center }
+
+#v-settings .tp::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -8px;
+    inset-inline-end: -8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    background: var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 45%, transparent);
+    transform: scale(0);
+    transition: transform .3s cubic-bezier(.3, 1.8, .5, 1)
+}
+
+#v-settings .tp[aria-checked="true"] {
+    border-color: var(--c);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent), 0 12px 26px color-mix(in srgb, var(--c) 24%, transparent)
+}
+
+#v-settings .tp[aria-checked="true"]::after { transform: scale(1) }
+
+@media (hover: hover) {
+    #v-settings .tp:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 60%, var(--line)) }
+}
+
+#v-settings .tp:focus-visible { outline: 3px solid var(--c); outline-offset: 3px }
+
+/* ---------- Language switch ---------- */
+#v-settings .seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--bg2, transparent)
+}
+
+#v-settings .seg button {
+    min-width: 96px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 99px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .25s, color .25s, box-shadow .25s
+}
+
+#v-settings .seg button[aria-checked="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 62%, #6d5cff));
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 40%, transparent)
+}
+
+@media (hover: hover) {
+    #v-settings .seg button[aria-checked="false"]:hover { color: var(--ct); background: color-mix(in srgb, var(--c) 10%, transparent) }
+}
+
+#v-settings .seg button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px }
+
+/* ---------- Switch, slider ---------- */
+#v-settings .set-sec .sw { width: 56px; height: 32px; flex: none }
+#v-settings .set-sec .sw::after { top: 3px; width: 26px; height: 26px }
+#v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(24px) }
+[dir=rtl] #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(-24px) }
 
 #v-settings .set-sec .sw[aria-checked=true] {
     background: linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c));
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent), 0 4px 14px color-mix(in srgb, var(--c) 45%, transparent)
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 6px 16px color-mix(in srgb, var(--c) 45%, transparent)
 }
 
 #v-settings .set-sec .sw:focus-visible { outline: 2px solid var(--c); outline-offset: 3px }
 
-/* volume: filled track + readout */
 #v-settings .vol-wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
-    flex: 1 1 200px;
-    max-width: 320px;
+    gap: 10px;
+    flex: 1 1 250px;
+    max-width: 380px;
     min-width: 0
 }
+
+#v-settings .vol-ic { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 
 #v-settings .set-sec input[type="range"] {
     --v: 60%;
@@ -314,187 +554,137 @@
     flex: 1;
     min-width: 0;
     width: 100%;
-    height: 28px;
+    height: 30px;
+    margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
+    box-shadow: none;
     cursor: pointer
 }
 
 #v-settings .set-sec input[type="range"]::-webkit-slider-runnable-track {
-    height: 8px;
+    height: 10px;
     border-radius: 99px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, #fff) 0, var(--c) var(--v), color-mix(in srgb, var(--c) 18%, var(--line)) var(--v));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #fff) 0, var(--c) var(--v), color-mix(in srgb, var(--c) 18%, var(--line)) var(--v));
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, .16)
 }
 
-#v-settings .set-sec input[type="range"]::-moz-range-track {
-    height: 8px;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--c) 18%, var(--line))
-}
-
-#v-settings .set-sec input[type="range"]::-moz-range-progress {
-    height: 8px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--c) 65%, #fff), var(--c))
-}
+#v-settings .set-sec input[type="range"]::-moz-range-track { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--c) 18%, var(--line)) }
+#v-settings .set-sec input[type="range"]::-moz-range-progress { height: 10px; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)) }
 
 #v-settings .set-sec input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    margin-top: -7px;
-    border: 4px solid #fff;
+    width: 26px;
+    height: 26px;
+    margin-top: -8px;
+    border: 5px solid #fff;
     border-radius: 50%;
     background: var(--c);
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 45%, rgba(0, 0, 0, .3));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 50%, rgba(0, 0, 0, .3));
     transition: transform .2s, box-shadow .2s
 }
 
 #v-settings .set-sec input[type="range"]::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    border: 4px solid #fff;
+    width: 16px;
+    height: 16px;
+    border: 5px solid #fff;
     border-radius: 50%;
     background: var(--c);
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--c) 45%, rgba(0, 0, 0, .3))
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 50%, rgba(0, 0, 0, .3))
 }
 
 @media (hover: hover) {
-    #v-settings .set-sec input[type="range"]:hover::-webkit-slider-thumb {
-        transform: scale(1.18);
-        box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent), 0 3px 10px rgba(0, 0, 0, .3)
-    }
+    #v-settings .set-sec input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.14); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 20%, transparent), 0 4px 12px rgba(0, 0, 0, .3) }
 }
 
 #v-settings .set-sec input[type="range"]:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 8px }
 
 #v-settings #volOut {
     flex: none;
-    min-width: 52px;
-    padding: 5px 0;
+    min-width: 58px;
+    padding: 6px 0;
     border-radius: 99px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     color: var(--ct);
-    background: color-mix(in srgb, var(--c) 14%, transparent)
+    background: color-mix(in srgb, var(--c) 15%, transparent)
 }
 
-/* offline section: progress bar and status line */
-#v-settings #nxOffline progress {
-    height: 8px;
-    border: 0;
+#v-settings .set-c3:has(#sndSw[aria-checked="false"]) .fld-vol { opacity: .5 }
+
+/* ---------- Generic controls inside sections (account, offline, reset buttons) ---------- */
+#v-settings .set-sec .btn.ghost {
+    min-height: 44px;
+    padding-inline: 22px;
     border-radius: 99px;
-    overflow: hidden;
-    accent-color: var(--c)
+    color: var(--ct);
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+    background: color-mix(in srgb, var(--c) 9%, transparent);
+    cursor: pointer
 }
 
+#v-settings .set-sec .btn.ghost:hover { background: var(--c); color: #fff; border-color: var(--c) }
+#v-settings .set-hero .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .18) }
+#v-settings .set-hero .btn.ghost:hover { background: rgba(255, 255, 255, .3); color: #fff }
+
+#v-settings #nxOffline progress { height: 8px; border: 0; border-radius: 99px; overflow: hidden; accent-color: var(--c) }
 #v-settings #nxOffline #nxOfflineW { margin: 6px 0 0 !important; padding: 0 0 4px }
 #v-settings #nxOffline #nxOfflineM { margin: 4px 0 8px; min-height: 0; font-size: 13px; font-weight: 600; color: var(--muted) }
 #v-settings #nxOffline #nxOfflineM:empty { display: none }
 
-/* volume is dimmed while sound effects are off */
-#v-settings .set-c3:has(#sndSw[aria-checked="false"]) .fld-vol { opacity: .5 }
-
-/* reset */
-#v-settings #reset {
-    min-height: 44px;
-    padding-inline: 22px;
-    color: var(--ct);
-    border-color: color-mix(in srgb, var(--c) 45%, transparent);
-    background: color-mix(in srgb, var(--c) 8%, transparent)
-}
-
-#v-settings #reset:hover { background: var(--c); color: #fff; border-color: var(--c) }
-
 /* ---------- Entrance ---------- */
-@keyframes setUp {
-    from { opacity: 0; transform: translateY(14px) }
-    to { opacity: 1; transform: none }
-}
+@keyframes setUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
 
 @media (prefers-reduced-motion: no-preference) {
-    #v-settings.on .set-sec { animation: setUp .5s cubic-bezier(.2, .8, .2, 1) backwards }
-    #v-settings.on .set-c2 { animation-delay: .06s }
-    #v-settings.on .set-c3 { animation-delay: .12s }
-    #v-settings.on .set-c5 { animation-delay: .18s }
-    #v-settings.on .set-c6 { animation-delay: .22s }
-    #v-settings.on .set-c4 { animation-delay: .26s }
+    #v-settings.on .set-sec, #v-settings.on .set-nav { animation: setUp .55s cubic-bezier(.2, .8, .2, 1) backwards }
+    #v-settings.on .set-nav { animation-delay: .04s }
+    #v-settings.on .set-c2 { animation-delay: .1s }
+    #v-settings.on .set-c3 { animation-delay: .16s }
+    #v-settings.on .set-c5 { animation-delay: .22s }
+    #v-settings.on .set-c6 { animation-delay: .26s }
+    #v-settings.on .set-c4 { animation-delay: .3s }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #v-settings .set-ic, #v-settings .set-sec .fld, #v-settings .set-nav button, #v-settings .set-nav button::before { transition: none }
+    #v-settings * { transition: none !important }
 }
 
-/* ---------- Narrow screens, phones and the installed app ---------- */
-@media (max-width: 1100px) {
-    #v-settings .set-wrap { grid-template-columns: minmax(0, 1fr); gap: 20px }
-
-    /* the section list becomes a row of pills */
-    #v-settings .set-nav {
-        position: static;
-        flex-direction: row;
-        gap: 8px;
-        margin-inline: -4px;
-        padding: 2px 4px 6px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch
-    }
-
-    #v-settings .set-nav::-webkit-scrollbar { display: none }
-
-    #v-settings .set-nav button {
-        flex: none;
-        width: auto;
-        padding: 9px 16px 9px 12px;
-        gap: 8px;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-        background: var(--card)
-    }
-
-    #v-settings .set-nav button::before { display: none }
-    #v-settings .set-nav svg { width: 18px; height: 18px }
-
-    #v-settings .set-nav button.on {
-        border-color: color-mix(in srgb, var(--c) 55%, transparent);
-        background: color-mix(in srgb, var(--c) 16%, var(--card))
-    }
+/* ---------- Phones, tablets and the installed app ---------- */
+@media (max-width: 720px) {
+    #v-settings .set-nav { top: 88px; width: auto; margin-bottom: 22px }
+    #v-settings .set-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; border-radius: 28px; padding: 26px 20px 22px }
+    #v-settings .set-av { grid-row: auto }
+    #v-settings .set-hero-txt { width: 100% }
+    #v-settings .set-hero .set-name input { text-align: center }
+    #v-settings .set-hero .set-name { justify-content: center }
+    #v-settings .set-pen { display: none }
+    #v-settings .set-hero-act { flex-direction: row; flex-wrap: wrap; justify-content: center }
+    #v-settings .set-hero::after { inset-inline-end: -110px }
+    #v-settings .set-sec { margin-top: 38px }
+    #v-settings .set-hd h3 { font-size: 20px }
+    #v-settings .set-ic { width: 46px; height: 46px; border-radius: 15px }
+    #v-settings .set-sec .fld { margin-inline: -8px; padding: 14px 8px }
+    #v-settings .set-sec .fld + .fld::before { inset-inline: 8px }
+    #v-settings .fld-theme > .theme-pick, #v-settings .fld-lang > .seg, #v-settings .fld-vol > .vol-wrap { flex: 1 1 100%; max-width: none }
+    #v-settings .theme-pick { width: 100% }
+    #v-settings .tp { flex: 1; width: auto }
+    #v-settings .seg { display: flex }
+    #v-settings .seg button { flex: 1; min-width: 0 }
+    #v-settings .fld-reset > .btn { flex: 1 1 100% }
 }
 
-@media (max-width: 640px) {
-    #v-settings .set-sec { padding-top: 28px }
-    #v-settings .set-hd h3 { font-size: 18px }
-    #v-settings .set-ic { width: 42px; height: 42px }
-    #v-settings .set-sec .fld { margin-inline: -6px; padding: 12px 6px }
-    #v-settings .set-sec .fld + .fld::before { inset-inline: 6px }
-    #v-settings .set-sec .fld-lang select { flex: 1 1 150px }
-    #v-settings .set-sec .fld-pic { flex-direction: column; align-items: stretch }
-    #v-settings .set-sec .fld-pic .av-ctl { justify-content: flex-start }
-    #v-settings .set-sec .fld-vol { flex-direction: column; align-items: stretch }
-    #v-settings .set-sec .fld-vol .vol-wrap { max-width: none; flex-basis: auto }
-    #v-settings .set-sec .fld-reset { flex-direction: column; align-items: stretch }
-    #v-settings .set-sec .fld-reset #reset { width: 100% }
-}
-
-/* touch screens: bigger targets */
 @media (pointer: coarse) {
-    #v-settings .set-sec .fld { min-height: 68px }
-    #v-settings .set-sec input:not([type="range"]):not([type="file"]),
-    #v-settings .set-sec select { height: 50px }
-    #v-settings .av-ctl .btn, #v-settings #reset { min-height: 46px }
     #v-settings .set-nav button { min-height: 44px }
-    #v-settings .set-sec .sw { width: 56px; height: 32px }
-    #v-settings .set-sec .sw::after { width: 26px; height: 26px }
-    #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(24px) }
-    [dir=rtl] #v-settings .set-sec .sw[aria-checked=true]::after { transform: translateX(-24px) }
+    #v-settings .set-hero .btn, #v-settings .set-sec .btn.ghost { min-height: 46px }
 }
 
 /* installed app (standalone window): keep the last section clear of the home indicator */
 @media (display-mode: standalone) {
-    #v-settings { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px) }
+    #v-settings { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px) }
 }
+
+@media (max-width:720px){#v-settings .set-hero .set-eye{margin-top:10px}}
