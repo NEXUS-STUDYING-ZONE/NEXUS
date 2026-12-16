@@ -25,7 +25,7 @@
 
 ;
 (() => {
-    const CRIT = ['assets/img/emblem.webp', 'assets/img/greeting-bg.webp', 'assets/img/backdrop.svg'];
+    const CRIT = ['assets/img/emblem.webp?v=4', 'assets/img/greeting-bg.webp', 'assets/img/backdrop.svg'];
     const BG = {
         dawn: 'assets/img/scene-dawn.webp',
         space: 'assets/img/scene-starfield.webp',

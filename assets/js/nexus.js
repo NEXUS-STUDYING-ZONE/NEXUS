@@ -39,6 +39,7 @@
                 'Colour': 'اللون',
                 'No plans': 'لا توجد مواعيد',
                 'Plan saved': 'تم حفظ الموعد',
+                'Invalid time': 'وقت غير صالح',
                 'Link a task': 'اربط بمهمة',
                 'No time': 'بدون وقت',
                 'Clear time': 'مسح الوقت',
@@ -2878,6 +2879,12 @@
             });
             tH.addEventListener('input', () => {
                 tH.value = dg(tH.value);
+                if (+tH.value > 23) {
+                    tH.value = '';
+                    toast(tr('Invalid time'));
+                    tpRead(false);
+                    return
+                }
                 const n = tH.value;
                 if (n.length === 2 || (n.length === 1 && +n >= 3)) {
                     tpRead(true);
@@ -2886,6 +2893,12 @@
             });
             tM.addEventListener('input', () => {
                 tM.value = dg(tM.value);
+                if (+tM.value > 59) {
+                    tM.value = '';
+                    toast(tr('Invalid time'));
+                    tpRead(false);
+                    return
+                }
                 tpRead(tM.value.length === 2)
             });
             tM.addEventListener('keydown', e => {

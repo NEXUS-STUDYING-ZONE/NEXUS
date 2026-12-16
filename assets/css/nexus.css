@@ -4,7 +4,7 @@
             --bg3: #e8f1f7;
             --card: #fff;
             --text: #1c3a33;
-            --muted: #6f827d;
+            --muted: #566964;
             --line: #e2edea;
             --primary: #35594d;
             --btn: #35594d;
@@ -1796,7 +1796,7 @@
             }
         }
 
-        @@keyframes nexaReveal {
+        @keyframes nexaReveal {
             from {
                 opacity: 0;
                 transform: translateY(18px) scale(.985);
@@ -9615,7 +9615,7 @@ body.side-collapsed #nav a.on::before {
 
 #wkToday {
     background: var(--act);
-    color: var(--acc)
+    color: color-mix(in srgb, var(--acc) 40%, var(--text))
 }
 
 #ttNew {
@@ -11513,4 +11513,17 @@ input::selection, textarea::selection {
 .fld > .fld-lbl small::selection, .fld > .fld-lbl small ::selection {
     color: var(--sel-para);
     text-shadow: 0 0 10px var(--sel-para-glow)
+}
+
+.tt-day {
+    max-height: 400px
+}
+
+.tt-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-inline-end: 2px
 }
