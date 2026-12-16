@@ -6,7 +6,7 @@
 .gn button:disabled{opacity:.35;pointer-events:none}
 .gn button.on{background:var(--acs);color:var(--ac)}
 .gn-top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--ui);border-bottom:1px solid var(--bd);z-index:5;flex:none}
-.gn-ttl{font-weight:700;font-size:15px;flex:0 1 auto;min-width:48px;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.gn-ttl{font-weight:700;font-size:15px;flex:0 0 auto;max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .gn-sp{flex:1}
 .gn-sep{width:1px;height:24px;background:var(--bd);margin:0 4px;flex:none}
 .gn-tools{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-items:center;min-width:0}
@@ -69,7 +69,7 @@
 .gn-pill{border-radius:24px;backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(0,0,0,.25)}
 .gn[data-tool=note] .lv{cursor:copy}
 @media(max-width:700px){.gn-top{height:50px;padding:4px 6px}.gn-tools button{min-width:38px}}
-.gn-tools{flex:0 0 auto;justify-content:flex-start}
+.gn-tools{flex:0 1 auto;min-width:0;justify-content:flex-start}
 .gn-opt button[data-pt]{min-width:64px}
 .gn-pop{box-sizing:border-box;margin-top:6px;padding:12px;border-radius:16px;width:min(268px,92vw);max-height:min(72vh,620px);overflow-y:auto}
 .gn-pop h4{margin:12px 2px 6px;font-size:12px;font-weight:600;color:var(--mut)}
@@ -206,7 +206,7 @@
 .gn-cpal b{width:26px;height:26px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:transform .12s cubic-bezier(.3,1.5,.5,1)}
 .gn-cpal b:hover{transform:scale(1.18)}
 .gn-cpal input{grid-column:1/-1;width:100%;height:30px;border:0;padding:0;background:none;cursor:pointer}
-@media(max-width:1200px){.gn-top{overflow-x:auto;scrollbar-width:none}.gn-top::-webkit-scrollbar{display:none}}
+@media(max-width:1000px){.gn-top{overflow-x:auto;scrollbar-width:none}.gn-top::-webkit-scrollbar{display:none}}
 
 .gn-pop[data-t=emoji]{width:min(312px,94vw)}
 .gn-emo{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
@@ -338,6 +338,3 @@
 }
 
 .gn-sc.gn-fit{padding-bottom:0}
-
-.gn:not(.gn-c) .gn-top{flex-wrap:wrap;height:auto;min-height:56px;row-gap:2px;overflow:visible}
-.gn:not(.gn-c) .gn-ttl{flex:0 0 auto;max-width:100%}
