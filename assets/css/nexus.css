@@ -11516,7 +11516,7 @@ input::selection, textarea::selection {
 }
 
 .tt-day {
-    max-height: 400px
+    max-height: 280px
 }
 
 .tt-list {
