@@ -701,7 +701,7 @@
     }
     await sbWait;
     var r = await A.sb.auth.getSession();
-    if (r.error) throw r.error;
+    if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
     if (!hooked) {
       hooked = true;
       A.sb.auth.onAuthStateChange(async function (ev, s) {
