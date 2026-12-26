@@ -506,7 +506,7 @@
         } else {
           var loginEmail = loginId.toLowerCase();
           if (loginId.indexOf('@') < 0) {
-            var lookup = await A.sb.rpc('nexus_login_email', { p_handle: loginId, p_password: pass });
+            var lookup = await A.sb.rpc('nexus_login_email', { p_handle: keyOf(loginId).handle, p_password: pass });
             if (lookup.error) throw lookup.error;
             if (!lookup.data) throw new Error('invalid login');
             loginEmail = lookup.data;
