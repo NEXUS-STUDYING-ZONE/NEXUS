@@ -402,7 +402,7 @@
       if (!A.sb) { err.textContent = T.net; return; }
       try {
         var r = await A.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-        if (r.error) throw r.error;
+        if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
       } catch (e) {
         err.textContent = /failed to fetch|network/i.test(String(e && e.message)) ? T.net : T.eGoogle;
       }
@@ -454,7 +454,7 @@
       b.disabled = true; err.textContent = ''; err.classList.remove('is-info');
       try {
         var r = await A.sb.auth.resend({ type: 'signup', email: st.otpEmail });
-        if (r.error) throw r.error;
+        if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
         err.textContent = T.otpSent; err.classList.add('is-info');
         startResendCooldown(true);
       } catch (e) {
@@ -492,7 +492,7 @@
           if (nameCheck.error) throw nameCheck.error;
           if (nameCheck.data === true) throw new Error('username_taken');
           var r = await A.sb.auth.signUp({ email: em, password: pass, options: { emailRedirectTo: location.origin + location.pathname, data: { display_name: name, handle: k.handle } } });
-          if (r.error) throw r.error;
+          if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
           if (r.data && r.data.user && Array.isArray(r.data.user.identities) && r.data.user.identities.length === 0) throw new Error('email_registered');
           if (!r.data.session) {
             pending = true;
@@ -701,7 +701,7 @@
     }
     await sbWait;
     var r = await A.sb.auth.getSession();
-    if (r.error) throw r.error;
+    if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
     if (!hooked) {
       hooked = true;
       A.sb.auth.onAuthStateChange(async function (ev, s) {
@@ -751,7 +751,7 @@
     A.failed = true;
     A.session = null;
     A.profile = null;
-    if (isNetworkError(e)) openOfflineGate();
+    if (retryableError(e)) openOfflineGate();
     else {
       openGate({ mode: 'login' });
       var msg = document.getElementById('nxgE');
