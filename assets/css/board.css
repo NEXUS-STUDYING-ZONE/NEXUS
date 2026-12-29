@@ -354,5 +354,5 @@
 .gn-tools button:is([data-t=hand],[data-t=er],[data-t=emoji],[data-t=img],[data-t=lasso]) .gn-dot{visibility:hidden}
 .gn .gn-top>.gn-tools{padding:5px 10px;border-radius:18px;scroll-padding-inline:10px}
 @media(max-width:700px){.gn .gn-top>.gn-tools{padding:3px 8px}}
-.gn .gn-top>.gn-tools{padding-inline:2px;border:solid transparent;border-width:0 10px;box-shadow:none;outline:1px solid var(--bd);outline-offset:-1px;scroll-padding-inline:2px}
-@media(max-width:700px){.gn .gn-top>.gn-tools{padding-inline:2px;border-width:0 8px}}
+.gn .gn-top>.gn-tools{padding-inline:2px;border:solid transparent;border-width:0 3px;box-shadow:none;outline:1px solid var(--bd);outline-offset:-1px;scroll-padding-inline:2px}
+@media(max-width:700px){.gn .gn-top>.gn-tools{padding-inline:2px;border-width:0 2px}}
