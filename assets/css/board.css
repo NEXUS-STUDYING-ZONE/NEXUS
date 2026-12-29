@@ -351,3 +351,4 @@
 .gn-dlg-seg small{font-size:11px;color:var(--mut)}
 .gn-dlg-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .gn .gn-dlg button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.gn-tools button:is([data-t=hand],[data-t=er],[data-t=emoji],[data-t=img],[data-t=lasso]) .gn-dot{visibility:hidden}
