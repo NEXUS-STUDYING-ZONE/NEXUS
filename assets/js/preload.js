@@ -260,6 +260,32 @@
         };
     };
     const now = () => Date.now() + st.off;
+    const mono = () => (window.performance && performance.now) ? performance.now() : Date.now();
+    let anchor = {
+        d: Date.now(),
+        p: mono()
+    };
+    const reanchor = () => {
+        anchor = {
+            d: Date.now(),
+            p: mono()
+        };
+    };
+    const persist = () => {
+        st.last = now();
+        try {
+            localStorage.setItem(KEY, JSON.stringify(st));
+        } catch (e) {}
+    };
+    if (typeof st.last === 'number' && now() < st.last - 6e4) st.off = st.last - Date.now();
+    const guard = () => {
+        const drift = Date.now() - (anchor.d + mono() - anchor.p);
+        const moved = drift < -3e4;
+        if (moved) st.off -= Math.round(drift);
+        reanchor();
+        persist();
+        if (moved) window.dispatchEvent(new Event('nexa:clock'));
+    };
     const date = ms => {
         const p = parts(ms == null ? now() : ms);
         return new Date(p.y, p.m - 1, p.d, p.h, p.mi, p.s);
@@ -336,9 +362,8 @@
             }
         }
         st.at = Date.now();
-        try {
-            localStorage.setItem(KEY, JSON.stringify(st));
-        } catch (e) {}
+        if (got || (g && g.off != null)) reanchor();
+        persist();
         if (ch) window.dispatchEvent(new Event('nexa:clock'));
     })().finally(() => {
         running = null;
@@ -355,6 +380,9 @@
     const boot = () => {
         run();
         setInterval(run, 10 * 6e4);
+        setInterval(guard, 15000);
+        addEventListener('pagehide', guard);
+        document.addEventListener('visibilitychange', guard);
         addEventListener('online', run);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden && Date.now() - st.at > 2 * 6e4) run();

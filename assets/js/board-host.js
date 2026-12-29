@@ -1,7 +1,7 @@
 
 (function (W) {
   'use strict';
-  var VER = '11', loading = null;
+  var VER = '12', loading = null;
   var isAr = function () { return document.documentElement.lang === 'ar'; };
   var theme = function () { return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'; };
 
@@ -52,9 +52,14 @@
     }).catch(function () { return false; });
   }
 
+function inkFor(bc,lm){var dark=lm<.45;if(/^#ffffff$/i.test(bc))return['#cfd8e6','#b9c3d4'];if(!/^#[0-9a-f]{6}$/i.test(bc))return dark?['rgba(255,255,255,.18)','rgba(255,255,255,.4)']:['#cfd8e6','#b9c3d4'];
+ var n=parseInt(bc.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0,h=0;
+ if(d)h=60*(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4);s=Math.min(1,s);
+ var f=function(k){var L=dark?Math.min(.92,l+k):Math.max(.06,l-k);return'hsl('+Math.round(h)+','+Math.round(s*(dark?60:65))+'%,'+Math.round(L*100)+'%)'};
+ return[f(.2),f(.32)]}
 const BG={},bgImg=s=>BG[s]||(BG[s]=new Promise((res,rej)=>{const m=new Image();m.onload=()=>res(m);m.onerror=rej;m.src=s}));
 function paper(i,cv,w,p,fl){var x=cv.getContext('2d'),s=w/p.w,h=cv.height,W=cv.width,bd=function(){GN.drawBorder(x,W,h,p.bd,s)},bc=p.bgc||'#ffffff',lm=/^#[0-9a-f]{6}$/i.test(bc)?(parseInt(bc.substr(1,2),16)*.299+parseInt(bc.substr(3,2),16)*.587+parseInt(bc.substr(5,2),16)*.114)/255:1;x.fillStyle=bc;x.fillRect(0,0,W,h);if(p.paper==='custom'&&p.bg)return bgImg(p.bg).then(function(m){x.drawImage(m,0,0,W,h);bd()});
- x.strokeStyle=lm<.45?'rgba(255,255,255,.18)':'#cfd8e6';x.fillStyle=lm<.45?'rgba(255,255,255,.4)':'#b9c3d4';x.lineWidth=Math.max(1,s);var t=p.paper||'blank',g=40*s,k;
+ var ink=inkFor(bc,lm);x.strokeStyle=ink[0];x.fillStyle=ink[1];x.lineWidth=Math.max(1,s);var t=p.paper||'blank',g=40*s,k;
  if(t==='lined'){for(k=g*1.5;k<h;k+=g){x.beginPath();x.moveTo(0,k);x.lineTo(W,k);x.stroke()}}
  else if(t==='grid'){for(k=g;k<W;k+=g){x.beginPath();x.moveTo(k,0);x.lineTo(k,h);x.stroke()}for(k=g;k<h;k+=g){x.beginPath();x.moveTo(0,k);x.lineTo(W,k);x.stroke()}}
  else if(t==='dots'){for(var a=g;a<W;a+=g)for(var b=g;b<h;b+=g){x.beginPath();x.arc(a,b,1.6*s,0,7);x.fill()}}

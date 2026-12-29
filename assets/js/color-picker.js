@@ -77,7 +77,7 @@
         el.innerHTML = '<div class="nx-cp-sv"><i></i></div><div class="nx-cp-hue"><i></i></div>' +
             '<div class="nx-cp-row"><span class="nx-cp-prev"></span><input class="nx-cp-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX"></div>' +
             '<div class="nx-cp-btns"><button type="button" data-cp="x">' + T('Cancel', 'إلغاء') + '</button><button type="button" data-cp="ok" class="pri">' + T('Select', 'تحديد') + '</button></div>';
-        document.body.appendChild(el);
+        (document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(el);
         const sv = el.querySelector('.nx-cp-sv'),
             hu = el.querySelector('.nx-cp-hue'),
             pv = el.querySelector('.nx-cp-prev'),
@@ -191,6 +191,8 @@
         if (cp && cp.inp === t) close('out');
         else open(t)
     }, true);
+
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => close('out')));
 
     window.NexaColor = {
         open,

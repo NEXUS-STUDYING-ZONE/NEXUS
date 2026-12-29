@@ -11560,3 +11560,7 @@ input::selection, textarea::selection {
     color: var(--nm-selt-fg, #0b4fd1);
     text-shadow: 0 0 10px var(--nm-selt-glow, #6aa5ff)
 }
+
+.grid .lib-sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:1.05rem}
+.grid .lib-sec small{font-weight:600;opacity:.65}
+.grid .lib-sec::after{content:"";flex:1;height:1px;background:currentColor;opacity:.18}

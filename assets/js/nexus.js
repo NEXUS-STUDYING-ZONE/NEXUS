@@ -548,10 +548,22 @@
                     if (x.c == null) x.c = i ? (S.books[i - 1].c + 1) % PAL.length : 0
                 });
                 const bk = S.books.filter(b => (subj === 'All' || b.s === subj) && (!qv || b.t.toLowerCase().includes(qv)));
+                const grouped = subj === 'All';
+                if (grouped) {
+                    const rank = b => {
+                        const i = S.subjects.indexOf(b.s);
+                        return i >= 0 ? i : b.s ? S.subjects.length : S.subjects.length + 1
+                    };
+                    bk.sort((a, b) => rank(a) - rank(b) || String(a.s || '').localeCompare(String(b.s || '')))
+                }
+                let lastSec = null;
                 $('#lib').innerHTML = bk.map(b => {
+                    const sec = b.s || 'Uncategorized',
+                        head = grouped && sec !== lastSec ? `<h3 class="lib-sec"><span>${esc(tr(sec))}</span><small>${bk.filter(x => (x.s || 'Uncategorized') === sec).length}</small></h3>` : '';
+                    lastSec = sec;
                     const c = coverGrad(b),
                         ci = coverImg(b);
-                    return `<div class="book"><button class="cover${ci.c}" data-open="${b.id}" style="--c1:${c[0]};--c2:${c[1]}${ci.s}" aria-label="${esc(b.t)}"><span class="bt">${esc(b.t)}</span><span class="bs">${esc(tr(b.s||'Uncategorized'))}</span></button><div class="bm"><span>${b.ty?esc(b.ty)+' · '+fmt(b.size):'—'}</span><button class="rc-btn" data-recolor="${b.id}" title="${tr('Cover colour')}" aria-label="${tr('Cover colour')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.8-.4-1.1-.3-.4-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>${b.fn?`<button class="rc-btn${b.ci?' on':''}" data-covfile="${b.id}" title="${tr('Cover from file')}" aria-label="${tr('Cover from file')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></button>`:''}${b.fn?`<button class="open-btn" data-open="${b.id}">${tr('Open')}</button>`:''}<button class="x" data-bdel="${b.id}" aria-label="${tr('Delete')}">${ic('x')}</button></div></div>`
+                    return head + `<div class="book"><button class="cover${ci.c}" data-open="${b.id}" style="--c1:${c[0]};--c2:${c[1]}${ci.s}" aria-label="${esc(b.t)}"><span class="bt">${esc(b.t)}</span><span class="bs">${esc(tr(b.s||'Uncategorized'))}</span></button><div class="bm"><span>${b.ty?esc(b.ty)+' · '+fmt(b.size):'—'}</span><button class="rc-btn" data-recolor="${b.id}" title="${tr('Cover colour')}" aria-label="${tr('Cover colour')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.8-.4-1.1-.3-.4-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>${b.fn?`<button class="rc-btn${b.ci?' on':''}" data-covfile="${b.id}" title="${tr('Cover from file')}" aria-label="${tr('Cover from file')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></button>`:''}${b.fn?`<button class="open-btn" data-open="${b.id}">${tr('Open')}</button>`:''}<button class="x" data-bdel="${b.id}" aria-label="${tr('Delete')}">${ic('x')}</button></div></div>`
                 }).join('') || `<p class="empty">${tr('Your library is empty. Add your first book above.')}</p>`;
                 {
                     const bs = $('#bs'),
@@ -1801,7 +1813,8 @@
                     byId = new Map(S.books.map(b => [b.id, b]));
                 let i = 0;
                 S.books = S.books.map(b => shown.has(b.id) ? byId.get(ids[i++]) : b);
-                save()
+                save();
+                render()
             });
             $('#bs').addEventListener('change', () => $('#bs').classList.remove('need'));
             const addBookRun = async () => {
@@ -2485,6 +2498,10 @@
             ['#nmTools', '#nmPop'].forEach(q => $(q).addEventListener('mousedown', e => {
                 if (!e.target.closest('input')) e.preventDefault()
             }));
+            ['#nmTools', '#nmPop'].forEach(q => $(q).addEventListener('click', () => {
+                const a = document.activeElement;
+                if (a && (a.id === 'nTitle' || a.id === 'nBody')) a.blur()
+            }, true));
             $('#nSm').onclick = () => {
                 const c = cur();
                 c.size = Math.max(12, c.size - 2);
