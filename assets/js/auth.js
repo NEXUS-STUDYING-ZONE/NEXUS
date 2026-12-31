@@ -206,11 +206,53 @@
     return false;
   };
 
+  var dropStored = function () {
+    try {
+      Object.keys(localStorage).forEach(function (k) { if (/^sb-.+-auth-token/.test(k)) localStorage.removeItem(k); });
+    } catch (e) {}
+  };
+  // The account was permanently deleted on the server
+  var userGone = function (e) {
+    return !!e && /user_not_found|user from sub claim.*does not exist|user not found/i.test(String(e.code || '') + ' ' + String(e.message || ''));
+  };
+  // Errors that mean the saved session can never work again (anything else is temporary)
+  var sessionDead = function (e) {
+    return userGone(e) || /refresh.token.*(not.found|already.used|revoked)|invalid refresh token|session_not_found|session.*does not exist|auth session missing/i.test(String(e && e.code || '') + ' ' + String(e && e.message || ''));
+  };
+  async function restoreSession() {
+    var kp = null;
+    try { kp = JSON.parse(ls.get(KEEP) || 'null'); } catch (e) {}
+    if (!kp) return null;
+    var r;
+    try { r = await A.sb.auth.setSession({ access_token: kp.a, refresh_token: kp.r }); } catch (e) { r = { error: e }; }
+    if (r.data && r.data.session) { keepSession(r.data.session); return r.data.session; }
+    if (sessionDead(r.error)) { ls.del(KEEP); return null; }
+    throw new Error('failed to fetch'); // keep the saved copy and try again later
+  }
+  async function accountDeleted() {
+    try { var r = await A.sb.auth.getUser(); return userGone(r.error); } catch (e) { return false; }
+  }
+  async function removeDeletedAccount() {
+    manualOut = true;
+    ls.del(APPLIED);
+    ls.del(KEEP);
+    try { await A.sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+    dropStored();
+    location.reload();
+  }
+  async function checkAccount() {
+    if (document.visibilityState === 'hidden' || !A.sb || !A.session) return;
+    if (await accountDeleted()) await removeDeletedAccount();
+  }
+  document.addEventListener('visibilitychange', checkAccount);
+  addEventListener('online', checkAccount);
+
   A.signOut = async function () {
     manualOut = true;
     ls.del(APPLIED);
     ls.del(KEEP);
     try { if (A.sb) await A.sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+    dropStored(); // makes logout work even when offline
     location.reload();
   };
 
@@ -701,34 +743,35 @@
     }
     await sbWait;
     var r = await A.sb.auth.getSession();
-    if (r.error) throw (hasStored() ? new Error('failed to fetch') : r.error);
+    var session = r.data && r.data.session;
+    if (!session) session = await restoreSession();
+    if (!session && r.error && hasStored()) throw new Error('failed to fetch');
     if (!hooked) {
       hooked = true;
-      A.sb.auth.onAuthStateChange(async function (ev, s) {
+      A.sb.auth.onAuthStateChange(function (ev, s) {
         if (busy) return;
-        if (ev === 'SIGNED_OUT') {
-          if (!A.session) return;
-          if (!manualOut) {
-            var kp = null;
-            try { kp = JSON.parse(ls.get(KEEP) || 'null'); } catch (e) { kp = null; }
-            if (kp) {
-              try {
-                var rr = await A.sb.auth.setSession({ access_token: kp.a, refresh_token: kp.r });
-                if (rr.data && rr.data.session) { A.session = rr.data.session; keepSession(A.session); return; }
-              } catch (e) {}
-            }
-          }
-          A.session = null; A.profile = null; ls.del(APPLIED); ls.del(KEEP);
+        if (ev !== 'SIGNED_OUT') { if (s) { A.session = s; keepSession(s); } return; }
+        if (!A.session || manualOut) return;
+        // Run outside the callback: calling auth methods inside it can deadlock supabase-js
+        setTimeout(async function () {
+          try {
+            var restored = await restoreSession();
+            if (restored) { A.session = restored; return; }
+          } catch (e) { openOfflineGate(); return; }
+          A.session = null; A.profile = null; ls.del(APPLIED);
           emit();
           openGate({ mode: 'login' });
-        } else if (s) { A.session = s; keepSession(s); }
+        }, 0);
       });
     }
     cleanUrl();
-    if (r.data.session) {
+    if (session) {
       ss.del(GUEST_KEY);
-      A.session = r.data.session;
+      A.session = session;
       keepSession(A.session);
+      if (await accountDeleted()) { await removeDeletedAccount(); return new Promise(function () {}); }
+      // Ask the browser not to evict the saved login when storage runs low
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
       A.profile = await ensureProfile(A.session.user);
       if (!A.profile) throw new Error('profile');
       if (ls.get(APPLIED) !== A.session.user.id) {
