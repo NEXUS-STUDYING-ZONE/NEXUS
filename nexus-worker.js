@@ -1,4 +1,4 @@
-importScripts('nexus-offline.js?v=1');
+importScripts('nexus-offline.js?v=2');
 const NOTIF_ICON = './assets/img/nexus-notif-192.png?v=12';
 const NOTIF_BADGE = './assets/img/nexus-badge-96.png?v=12';
 
