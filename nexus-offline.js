@@ -154,7 +154,7 @@ if (typeof window === 'undefined') {
     const req = event.request;
     if (req.method !== 'GET') return;
     if (new URL(req.url).origin !== origin) return;
-    if (!isAppRequest(req)) return;
+    if (req.destination !== 'font' && !isAppRequest(req)) return;
     event.respondWith(req.mode === 'navigate' ? navigate(req) : asset(req));
   });
 
